@@ -1,19 +1,6 @@
 [
   {
     "brand": "MCDONALDS",
-    "id": "1050",
-    "title": "11월 30일부터 맥도날드 앱에서 만나보세요!",
-    "image": "https://www.mcdonalds.co.kr/upload/2026/11/Christmas_corpsite_thumbnail_860x704_1.jpg",
-    "link": "https://www.mcdonalds.co.kr/kor/promotion/list",
-    "startDate": "2026-11-26",
-    "endDate": "2026-11-30",
-    "category": "메뉴소식",
-    "ongoing": true,
-    "daysLeft": 0,
-    "isNew": false
-  },
-  {
-    "brand": "MCDONALDS",
     "id": "1045",
     "title": "인기 버거 콤보/세트 선착순 할인 쿠폰!",
     "image": "https://www.mcdonalds.co.kr/upload/2026/11/프로모션_썸네일.png",
@@ -21,6 +8,19 @@
     "startDate": "2026-11-02",
     "endDate": "2026-11-30",
     "category": "세트･콤보",
+    "ongoing": true,
+    "daysLeft": 0,
+    "isNew": false
+  },
+  {
+    "brand": "MCDONALDS",
+    "id": "1050",
+    "title": "11월 30일부터 맥도날드 앱에서 만나보세요!",
+    "image": "https://www.mcdonalds.co.kr/upload/2026/11/Christmas_corpsite_thumbnail_860x704_1.jpg",
+    "link": "https://www.mcdonalds.co.kr/kor/promotion/list",
+    "startDate": "2026-11-26",
+    "endDate": "2026-11-30",
+    "category": "메뉴소식",
     "ongoing": true,
     "daysLeft": 0,
     "isNew": false
@@ -66,6 +66,20 @@
   },
   {
     "brand": "NOBRANDBURGER",
+    "id": "2026110450",
+    "title": "11월 NBB DAY",
+    "image": "https://order.nobrandburger.com/upload/imbo/up/2026/11//20261130083142968456482507703.png",
+    "link": "https://order.nobrandburger.com/event/",
+    "startDate": "2026-11-30",
+    "endDate": "2026-11-30",
+    "isOngoingText": "진행중",
+    "category": "메뉴소식",
+    "ongoing": true,
+    "daysLeft": 0,
+    "isNew": true
+  },
+  {
+    "brand": "NOBRANDBURGER",
     "id": "2026110445",
     "title": "11월 쿠폰팩",
     "image": "https://order.nobrandburger.com/upload/imbo/bev/up/2026/11//202611051331251861989266676810.png",
@@ -90,7 +104,7 @@
     "category": "배달",
     "ongoing": true,
     "daysLeft": 6,
-    "isNew": true
+    "isNew": false
   },
   {
     "brand": "SUBWAY",
@@ -99,6 +113,19 @@
     "image": "https://www.subway.co.kr/upload/event/1791881824178_f02DdU.jpg",
     "link": "https://www.subway.co.kr/eventList",
     "startDate": "2026-10-13",
+    "endDate": "2026-12-07",
+    "category": "메뉴소식",
+    "ongoing": true,
+    "daysLeft": 7,
+    "isNew": false
+  },
+  {
+    "brand": "SUBWAY",
+    "id": "273",
+    "title": "오늘의 수프",
+    "image": "https://www.subway.co.kr/upload/event/01_PC_EVENT_배너_370X192.png",
+    "link": "https://www.subway.co.kr/eventList",
+    "startDate": "2025-11-18",
     "endDate": "2026-12-07",
     "category": "메뉴소식",
     "ongoing": true,
@@ -145,7 +172,7 @@
     "category": "메뉴소식",
     "ongoing": true,
     "daysLeft": 13,
-    "isNew": true
+    "isNew": false
   },
   {
     "brand": "BURGERKING",
@@ -160,6 +187,19 @@
     "ongoing": true,
     "daysLeft": 15,
     "isNew": false
+  },
+  {
+    "brand": "MCDONALDS",
+    "id": "1051",
+    "title": "맥도날드 앱에서 만나보세요!",
+    "image": "https://www.mcdonalds.co.kr/upload/2026/11/Christmas_corpsite_thumbnail_860x704_2.jpg",
+    "link": "https://www.mcdonalds.co.kr/kor/promotion/list",
+    "startDate": "2026-11-30",
+    "endDate": "2026-12-20",
+    "category": "메뉴소식",
+    "ongoing": true,
+    "daysLeft": 20,
+    "isNew": true
   },
   {
     "brand": "MCDONALDS",
@@ -924,19 +964,6 @@
     "image": "https://www.subway.co.kr/upload/event/01_PC_EVENT_배너_370X192_피자썹.png",
     "link": "https://www.subway.co.kr/eventList",
     "startDate": "2026-02-13",
-    "endDate": null,
-    "category": "메뉴소식",
-    "ongoing": true,
-    "daysLeft": null,
-    "isNew": false
-  },
-  {
-    "brand": "SUBWAY",
-    "id": "273",
-    "title": "오늘의 수프",
-    "image": "https://www.subway.co.kr/upload/event/01_PC_EVENT_배너_370X192.png",
-    "link": "https://www.subway.co.kr/eventList",
-    "startDate": "2025-11-18",
     "endDate": null,
     "category": "메뉴소식",
     "ongoing": true,
