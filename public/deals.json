@@ -10,7 +10,7 @@
     "isOngoingText": "진행중",
     "category": "배달",
     "ongoing": true,
-    "daysLeft": 4,
+    "daysLeft": 2,
     "isNew": false
   },
   {
@@ -24,7 +24,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 5,
+    "daysLeft": 3,
     "isNew": false
   },
   {
@@ -37,7 +37,7 @@
     "endDate": "2026-12-07",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 5,
+    "daysLeft": 3,
     "isNew": false
   },
   {
@@ -50,7 +50,7 @@
     "endDate": "2026-12-07",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 5,
+    "daysLeft": 3,
     "isNew": false
   },
   {
@@ -64,7 +64,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 5,
+    "daysLeft": 3,
     "isNew": false
   },
   {
@@ -78,7 +78,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 6,
+    "daysLeft": 4,
     "isNew": false
   },
   {
@@ -92,7 +92,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 11,
+    "daysLeft": 9,
     "isNew": false
   },
   {
@@ -106,7 +106,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 13,
+    "daysLeft": 11,
     "isNew": false
   },
   {
@@ -119,7 +119,7 @@
     "endDate": "2026-12-20",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 18,
+    "daysLeft": 16,
     "isNew": false
   },
   {
@@ -132,7 +132,7 @@
     "endDate": "2026-12-27",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 25,
+    "daysLeft": 23,
     "isNew": false
   },
   {
@@ -145,8 +145,21 @@
     "endDate": "2026-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 29,
+    "daysLeft": 27,
     "isNew": false
+  },
+  {
+    "brand": "LOTTERIA",
+    "id": "18541",
+    "title": "무신사 무진장 버거 세트 구매하고, 행운권 받자!",
+    "image": "https://img.lotteeatz.com/upload/event/THUMBNAIL/2026/12/03/20261203105709809_6.png/dims/resize/x200/optimize",
+    "link": "https://www.lotteeatz.com/event/main/selectEvent/18541",
+    "startDate": "2026-12-03",
+    "endDate": "2026-12-31",
+    "category": "세트･콤보",
+    "ongoing": true,
+    "daysLeft": 27,
+    "isNew": true
   },
   {
     "brand": "LOTTERIA",
@@ -158,7 +171,7 @@
     "endDate": "2026-12-31",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 29,
+    "daysLeft": 27,
     "isNew": false
   },
   {
@@ -171,7 +184,7 @@
     "endDate": "2026-12-31",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 29,
+    "daysLeft": 27,
     "isNew": false
   },
   {
@@ -184,7 +197,7 @@
     "endDate": "2026-12-31",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 29,
+    "daysLeft": 27,
     "isNew": false
   },
   {
@@ -197,7 +210,7 @@
     "endDate": "2026-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 29,
+    "daysLeft": 27,
     "isNew": false
   },
   {
@@ -210,7 +223,7 @@
     "endDate": "2026-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 29,
+    "daysLeft": 27,
     "isNew": false
   },
   {
@@ -223,7 +236,7 @@
     "endDate": "2026-12-31",
     "category": "세트･콤보",
     "ongoing": true,
-    "daysLeft": 29,
+    "daysLeft": 27,
     "isNew": false
   },
   {
@@ -236,7 +249,7 @@
     "endDate": "2026-12-31",
     "category": "멤버십･앱",
     "ongoing": true,
-    "daysLeft": 29,
+    "daysLeft": 27,
     "isNew": false
   },
   {
@@ -250,7 +263,7 @@
     "isOngoingText": "진행중",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 29,
+    "daysLeft": 27,
     "isNew": false
   },
   {
@@ -264,7 +277,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 29,
+    "daysLeft": 27,
     "isNew": false
   },
   {
@@ -278,7 +291,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 29,
+    "daysLeft": 27,
     "isNew": false
   },
   {
@@ -292,7 +305,7 @@
     "isOngoingText": "진행중",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 29,
+    "daysLeft": 27,
     "isNew": false
   },
   {
@@ -306,7 +319,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 29,
+    "daysLeft": 27,
     "isNew": false
   },
   {
@@ -320,7 +333,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 33,
+    "daysLeft": 31,
     "isNew": false
   },
   {
@@ -334,7 +347,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 33,
+    "daysLeft": 31,
     "isNew": false
   },
   {
@@ -348,7 +361,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 34,
+    "daysLeft": 32,
     "isNew": false
   },
   {
@@ -362,7 +375,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 34,
+    "daysLeft": 32,
     "isNew": false
   },
   {
@@ -376,7 +389,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 34,
+    "daysLeft": 32,
     "isNew": false
   },
   {
@@ -390,7 +403,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 43,
+    "daysLeft": 41,
     "isNew": false
   },
   {
@@ -403,7 +416,7 @@
     "endDate": "2027-01-20",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 49,
+    "daysLeft": 47,
     "isNew": false
   },
   {
@@ -416,7 +429,7 @@
     "endDate": "2027-01-29",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 58,
+    "daysLeft": 56,
     "isNew": false
   },
   {
@@ -430,7 +443,7 @@
     "isOngoingText": "진행중",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 60,
+    "daysLeft": 58,
     "isNew": false
   },
   {
@@ -444,7 +457,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 62,
+    "daysLeft": 60,
     "isNew": false
   },
   {
@@ -458,7 +471,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 83,
+    "daysLeft": 81,
     "isNew": false
   },
   {
@@ -472,7 +485,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 127,
+    "daysLeft": 125,
     "isNew": false
   },
   {
@@ -486,7 +499,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 174,
+    "daysLeft": 172,
     "isNew": false
   },
   {
@@ -500,7 +513,7 @@
     "isOngoingText": "진행중",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 394,
+    "daysLeft": 392,
     "isNew": false
   },
   {
@@ -514,7 +527,7 @@
     "isOngoingText": "진행중",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 8703,
+    "daysLeft": 8701,
     "isNew": false
   },
   {
@@ -528,7 +541,7 @@
     "isOngoingText": "진행중",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 26692,
+    "daysLeft": 26690,
     "isNew": false
   },
   {
@@ -542,7 +555,7 @@
     "isOngoingText": "진행중",
     "category": "멤버십･앱",
     "ongoing": true,
-    "daysLeft": 26692,
+    "daysLeft": 26690,
     "isNew": false
   },
   {
@@ -555,7 +568,7 @@
     "endDate": "9999-04-01",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 2911833,
+    "daysLeft": 2911831,
     "isNew": false
   },
   {
@@ -568,7 +581,7 @@
     "endDate": "9999-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912107,
+    "daysLeft": 2912105,
     "isNew": false
   },
   {
@@ -581,7 +594,7 @@
     "endDate": "9999-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912107,
+    "daysLeft": 2912105,
     "isNew": false
   },
   {
@@ -594,7 +607,7 @@
     "endDate": "9999-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912107,
+    "daysLeft": 2912105,
     "isNew": false
   },
   {
@@ -607,7 +620,7 @@
     "endDate": "9999-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912107,
+    "daysLeft": 2912105,
     "isNew": false
   },
   {
@@ -620,7 +633,7 @@
     "endDate": "9999-12-31",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 2912107,
+    "daysLeft": 2912105,
     "isNew": false
   },
   {
@@ -634,7 +647,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912107,
+    "daysLeft": 2912105,
     "isNew": false
   },
   {
@@ -648,7 +661,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912107,
+    "daysLeft": 2912105,
     "isNew": false
   },
   {
@@ -662,7 +675,7 @@
     "isOngoingText": "진행중",
     "category": "배달",
     "ongoing": true,
-    "daysLeft": 2912107,
+    "daysLeft": 2912105,
     "isNew": false
   },
   {
@@ -676,7 +689,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912107,
+    "daysLeft": 2912105,
     "isNew": false
   },
   {
@@ -690,7 +703,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912107,
+    "daysLeft": 2912105,
     "isNew": false
   },
   {
@@ -704,7 +717,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912107,
+    "daysLeft": 2912105,
     "isNew": false
   },
   {
@@ -718,7 +731,7 @@
     "isOngoingText": "진행중",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 2912107,
+    "daysLeft": 2912105,
     "isNew": false
   },
   {
@@ -732,7 +745,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 2912107,
+    "daysLeft": 2912105,
     "isNew": false
   },
   {
@@ -746,7 +759,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912107,
+    "daysLeft": 2912105,
     "isNew": false
   },
   {
