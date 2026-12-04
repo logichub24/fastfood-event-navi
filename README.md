@@ -27,7 +27,6 @@ node scripts/dev-server.js   # http://localhost:5173
 | `npm run build` | `dist/` 생성 후 `ait build` 로 `.ait` 아티팩트 생성 |
 | `npm run crawl` | 9개 브랜드 행사 수집 → `public/deals.json` |
 | `npm run sync:stores` | 매장 좌표 수집 → `public/stores.json` |
-| `node scripts/daily-crawl.js` | 로컬 PC 예약 작업용 일일 크롤 |
 
 ## 구조
 
@@ -45,7 +44,6 @@ scripts/
   runAll.js        크롤러 통합 + 카테고리 분류 + 폴백
   crawlers/        브랜드별 크롤러 12개
   storeLocations.js 매장 좌표 수집
-  daily-crawl.js   로컬 예약 작업용 크롤
 ```
 
 ## 문서
@@ -58,6 +56,10 @@ scripts/
 ## 환경변수
 
 `.env.example` 참고. 실제 키는 커밋하지 않고 GitHub Secrets 로 관리합니다.
+
+## 데이터 갱신
+
+행사와 매장 데이터는 GitHub Actions가 매일 03:00 KST에 갱신합니다. `workflow_dispatch`로 수동 실행도 가능하며, 동시에 실행된 작업은 순차 처리됩니다. 데이터 변경은 GitHub Pages에 반영되므로 앱을 다시 배포할 필요가 없습니다.
 
 ## 재방문 기능
 

@@ -9,6 +9,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: daily-data-refresh-main
+  cancel-in-progress: false
+
 jobs:
   crawl:
     runs-on: ubuntu-latest
@@ -19,7 +23,7 @@ jobs:
         with:
           node-version: '20'
 
-      - run: npm install
+      - run: npm ci
 
       - name: 행사 정보 크롤링 (맥도날드/KFC/롯데리아/맘스터치)
         run: npm run crawl
