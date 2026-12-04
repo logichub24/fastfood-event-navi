@@ -28,6 +28,19 @@
     "isNew": false
   },
   {
+    "brand": "MOMSTOUCH",
+    "id": "363",
+    "title": "요기요 기본 3,000원 할인 프로모션",
+    "image": "https://momstouch.co.kr/upload_file/promotion_info/1796091774-PQKQX.png",
+    "link": "https://momstouch.co.kr/promotion/view.php?idx=363",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-07",
+    "category": "배달",
+    "ongoing": true,
+    "daysLeft": 3,
+    "isNew": true
+  },
+  {
     "brand": "SUBWAY",
     "id": "289",
     "title": "램 컬렉션",
@@ -136,6 +149,19 @@
     "isNew": false
   },
   {
+    "brand": "MOMSTOUCH",
+    "id": "362",
+    "title": "블루 아카이브 X 맘스터치 콜라보 출시!",
+    "image": "https://momstouch.co.kr/upload_file/promotion_info/1796011942-HZCWE.jpg",
+    "link": "https://momstouch.co.kr/promotion/view.php?idx=362",
+    "startDate": "2026-12-01",
+    "endDate": "2026-12-27",
+    "category": "신메뉴",
+    "ongoing": true,
+    "daysLeft": 23,
+    "isNew": true
+  },
+  {
     "brand": "MCDONALDS",
     "id": "1007",
     "title": "그릴드 치킨으로 완성하는 건강한 아침!",
@@ -159,7 +185,7 @@
     "category": "세트･콤보",
     "ongoing": true,
     "daysLeft": 27,
-    "isNew": true
+    "isNew": false
   },
   {
     "brand": "LOTTERIA",
