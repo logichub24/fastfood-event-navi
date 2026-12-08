@@ -1,72 +1,5 @@
 [
   {
-    "brand": "KFC",
-    "id": "1138",
-    "title": "KFC와 함께 하는 특별한 상영회",
-    "image": "https://www.kfckorea.com/nas/event/2026/11/26/tONbiCa6o8x6.png",
-    "link": "https://www.kfckorea.com/promotion/promotionlist/a801",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-07",
-    "isOngoingText": "진행중",
-    "category": "메뉴소식",
-    "ongoing": true,
-    "daysLeft": 0,
-    "isNew": false
-  },
-  {
-    "brand": "MOMSTOUCH",
-    "id": "363",
-    "title": "요기요 기본 3,000원 할인 프로모션",
-    "image": "https://momstouch.co.kr/upload_file/promotion_info/1796091774-PQKQX.png",
-    "link": "https://momstouch.co.kr/promotion/view.php?idx=363",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-07",
-    "category": "배달",
-    "ongoing": true,
-    "daysLeft": 0,
-    "isNew": false
-  },
-  {
-    "brand": "SUBWAY",
-    "id": "289",
-    "title": "램 컬렉션",
-    "image": "https://www.subway.co.kr/upload/event/1791881824178_f02DdU.jpg",
-    "link": "https://www.subway.co.kr/eventList",
-    "startDate": "2026-10-13",
-    "endDate": "2026-12-07",
-    "category": "메뉴소식",
-    "ongoing": true,
-    "daysLeft": 0,
-    "isNew": false
-  },
-  {
-    "brand": "SUBWAY",
-    "id": "273",
-    "title": "오늘의 수프",
-    "image": "https://www.subway.co.kr/upload/event/01_PC_EVENT_배너_370X192.png",
-    "link": "https://www.subway.co.kr/eventList",
-    "startDate": "2025-11-18",
-    "endDate": "2026-12-07",
-    "category": "메뉴소식",
-    "ongoing": true,
-    "daysLeft": 0,
-    "isNew": false
-  },
-  {
-    "brand": "NOBRANDBURGER",
-    "id": "2026110447",
-    "title": "진짜 비빔밥 버거",
-    "image": "https://order.nobrandburger.com/upload/imbo/bev/up/2026/11//202611121721172480581910699461.png",
-    "link": "https://order.nobrandburger.com/event/",
-    "startDate": "2026-11-12",
-    "endDate": "2026-12-07",
-    "isOngoingText": "진행중",
-    "category": "메뉴소식",
-    "ongoing": true,
-    "daysLeft": 0,
-    "isNew": false
-  },
-  {
     "brand": "BURGERKING",
     "id": "1833",
     "title": "오리지널스 매치업 챌린지",
@@ -77,7 +10,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 1,
+    "daysLeft": 0,
     "isNew": false
   },
   {
@@ -91,7 +24,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 6,
+    "daysLeft": 5,
     "isNew": false
   },
   {
@@ -105,8 +38,22 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 8,
+    "daysLeft": 7,
     "isNew": false
+  },
+  {
+    "brand": "NOBRANDBURGER",
+    "id": "2026120456",
+    "title": "12월 신메뉴 세트업",
+    "image": "https://order.nobrandburger.com/upload/imbo/bev/up/2026/12//202612071743201606460097361376.png",
+    "link": "https://order.nobrandburger.com/event/",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-15",
+    "isOngoingText": "진행중",
+    "category": "신메뉴",
+    "ongoing": true,
+    "daysLeft": 7,
+    "isNew": true
   },
   {
     "brand": "MCDONALDS",
@@ -118,8 +65,35 @@
     "endDate": "2026-12-20",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 13,
+    "daysLeft": 12,
     "isNew": false
+  },
+  {
+    "brand": "FRANKBURGER",
+    "id": "190",
+    "title": "[이벤트] 쥬만지 오픈월드 콜라보",
+    "image": "https://frankburger.co.kr/upload/event_01/2026_12_07/ldh72_WNqJf_2026_12_07_09_12_30.jpg",
+    "link": "https://frankburger.co.kr/board/index.php?board=event_01&tab=1&type=view&select=&search=&idx=190",
+    "startDate": "2026-12-07",
+    "endDate": "2026-12-20",
+    "category": "쿠폰･할인",
+    "ongoing": true,
+    "daysLeft": 12,
+    "isNew": true
+  },
+  {
+    "brand": "NOBRANDBURGER",
+    "id": "2026120455",
+    "title": "용한 신년 운세 복채 무료!",
+    "image": "https://order.nobrandburger.com/upload/imbo/bev/up/2026/12//202612071140501584710266299404.png",
+    "link": "https://order.nobrandburger.com/event/",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-20",
+    "isOngoingText": "진행중",
+    "category": "쿠폰･할인",
+    "ongoing": true,
+    "daysLeft": 12,
+    "isNew": true
   },
   {
     "brand": "MCDONALDS",
@@ -131,7 +105,7 @@
     "endDate": "2026-12-27",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 20,
+    "daysLeft": 19,
     "isNew": false
   },
   {
@@ -144,7 +118,7 @@
     "endDate": "2026-12-27",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 20,
+    "daysLeft": 19,
     "isNew": false
   },
   {
@@ -157,8 +131,22 @@
     "endDate": "2026-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 24,
+    "daysLeft": 23,
     "isNew": false
+  },
+  {
+    "brand": "KFC",
+    "id": "1140",
+    "title": "CODE : DOOM 둠 시리즈 메뉴 구매 이벤트",
+    "image": "https://www.kfckorea.com/nas/event/2026/12/03/JHM63K10W3nL.png",
+    "link": "https://www.kfckorea.com/promotion/promotionlist/a801",
+    "startDate": "2026-12-08",
+    "endDate": "2026-12-31",
+    "isOngoingText": "진행종료",
+    "category": "쿠폰･할인",
+    "ongoing": true,
+    "daysLeft": 23,
+    "isNew": true
   },
   {
     "brand": "LOTTERIA",
@@ -170,7 +158,7 @@
     "endDate": "2026-12-31",
     "category": "세트･콤보",
     "ongoing": true,
-    "daysLeft": 24,
+    "daysLeft": 23,
     "isNew": false
   },
   {
@@ -183,7 +171,7 @@
     "endDate": "2026-12-31",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 24,
+    "daysLeft": 23,
     "isNew": false
   },
   {
@@ -196,7 +184,7 @@
     "endDate": "2026-12-31",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 24,
+    "daysLeft": 23,
     "isNew": false
   },
   {
@@ -209,7 +197,7 @@
     "endDate": "2026-12-31",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 24,
+    "daysLeft": 23,
     "isNew": false
   },
   {
@@ -222,7 +210,7 @@
     "endDate": "2026-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 24,
+    "daysLeft": 23,
     "isNew": false
   },
   {
@@ -235,7 +223,7 @@
     "endDate": "2026-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 24,
+    "daysLeft": 23,
     "isNew": false
   },
   {
@@ -248,7 +236,7 @@
     "endDate": "2026-12-31",
     "category": "세트･콤보",
     "ongoing": true,
-    "daysLeft": 24,
+    "daysLeft": 23,
     "isNew": false
   },
   {
@@ -261,7 +249,7 @@
     "endDate": "2026-12-31",
     "category": "멤버십･앱",
     "ongoing": true,
-    "daysLeft": 24,
+    "daysLeft": 23,
     "isNew": false
   },
   {
@@ -275,7 +263,7 @@
     "isOngoingText": "진행중",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 24,
+    "daysLeft": 23,
     "isNew": false
   },
   {
@@ -289,7 +277,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 24,
+    "daysLeft": 23,
     "isNew": false
   },
   {
@@ -303,36 +291,22 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 24,
+    "daysLeft": 23,
     "isNew": false
   },
   {
-    "brand": "NOBRANDBURGER",
-    "id": "2026120451",
-    "title": "12월 쿠폰팩",
-    "image": "https://order.nobrandburger.com/upload/imbo/bev/up/2026/12//202612010833401054974579522826.png",
-    "link": "https://order.nobrandburger.com/event/",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-31",
-    "isOngoingText": "진행중",
-    "category": "쿠폰･할인",
-    "ongoing": true,
-    "daysLeft": 24,
-    "isNew": false
-  },
-  {
-    "brand": "NOBRANDBURGER",
-    "id": "2026100439",
-    "title": "애니모",
-    "image": "https://order.nobrandburger.com/upload/imbo/bev/up/2026/10//20261019165634405498381804345.png",
-    "link": "https://order.nobrandburger.com/event/",
-    "startDate": "2026-10-02",
-    "endDate": "2026-12-31",
-    "isOngoingText": "진행중",
+    "brand": "KFC",
+    "id": "1139",
+    "title": "제대로 매워진 핫윙 1조각에 990원!",
+    "image": "https://www.kfckorea.com/nas/event/2026/12/01/HoAPMYAmh0FS.png",
+    "link": "https://www.kfckorea.com/promotion/promotionlist/a801",
+    "startDate": "2026-12-08",
+    "endDate": "2027-01-04",
+    "isOngoingText": "진행종료",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 24,
-    "isNew": false
+    "daysLeft": 27,
+    "isNew": true
   },
   {
     "brand": "KFC",
@@ -345,7 +319,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 28,
+    "daysLeft": 27,
     "isNew": false
   },
   {
@@ -359,7 +333,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 28,
+    "daysLeft": 27,
     "isNew": false
   },
   {
@@ -373,7 +347,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 29,
+    "daysLeft": 28,
     "isNew": false
   },
   {
@@ -387,8 +361,8 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 29,
-    "isNew": true
+    "daysLeft": 28,
+    "isNew": false
   },
   {
     "brand": "BURGERKING",
@@ -401,7 +375,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 29,
+    "daysLeft": 28,
     "isNew": false
   },
   {
@@ -415,22 +389,21 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 29,
+    "daysLeft": 28,
     "isNew": false
   },
   {
-    "brand": "NOBRANDBURGER",
-    "id": "2026100441",
-    "title": "NBB 훅,펀치 출시",
-    "image": "https://order.nobrandburger.com/upload/imbo/up/2026/10//20261013152844166745570873063158.png",
-    "link": "https://order.nobrandburger.com/event/",
-    "startDate": "2026-10-15",
-    "endDate": "2027-01-14",
-    "isOngoingText": "진행중",
-    "category": "신메뉴",
+    "brand": "LOTTERIA",
+    "id": "18584",
+    "title": "눙물갚튀솦 (이미지 등록전)",
+    "image": "https://img.lotteeatz.com/upload/event/THUMBNAIL/2026/12/07/2026120710373740_2.jpg/dims/resize/x200/optimize",
+    "link": "https://www.lotteeatz.com/event/main/selectEvent/18584",
+    "startDate": "2026-12-11",
+    "endDate": "2027-01-10",
+    "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 38,
-    "isNew": false
+    "daysLeft": 33,
+    "isNew": true
   },
   {
     "brand": "MCDONALDS",
@@ -442,7 +415,7 @@
     "endDate": "2027-01-20",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 44,
+    "daysLeft": 43,
     "isNew": false
   },
   {
@@ -455,8 +428,22 @@
     "endDate": "2027-01-29",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 53,
+    "daysLeft": 52,
     "isNew": false
+  },
+  {
+    "brand": "NOBRANDBURGER",
+    "id": "2026120454",
+    "title": "맥앤치즈 2종 출시",
+    "image": "https://order.nobrandburger.com/upload/imbo/up/2026/12//202612041903331352073379824732.png",
+    "link": "https://order.nobrandburger.com/event/",
+    "startDate": "2026-12-08",
+    "endDate": "2027-01-31",
+    "isOngoingText": "진행중",
+    "category": "신메뉴",
+    "ongoing": true,
+    "daysLeft": 54,
+    "isNew": true
   },
   {
     "brand": "NOBRANDBURGER",
@@ -469,7 +456,7 @@
     "isOngoingText": "진행중",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 55,
+    "daysLeft": 54,
     "isNew": false
   },
   {
@@ -483,7 +470,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 57,
+    "daysLeft": 56,
     "isNew": false
   },
   {
@@ -497,8 +484,36 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 78,
+    "daysLeft": 77,
     "isNew": false
+  },
+  {
+    "brand": "NOBRANDBURGER",
+    "id": "2026120452",
+    "title": "감바스 마요 출시",
+    "image": "https://order.nobrandburger.com/upload/imbo/bev/up/2026/12//202612041859451351844675972062.png",
+    "link": "https://order.nobrandburger.com/event/",
+    "startDate": "2026-12-08",
+    "endDate": "2027-02-28",
+    "isOngoingText": "진행중",
+    "category": "신메뉴",
+    "ongoing": true,
+    "daysLeft": 82,
+    "isNew": true
+  },
+  {
+    "brand": "NOBRANDBURGER",
+    "id": "2026120453",
+    "title": "데리마요 출시",
+    "image": "https://order.nobrandburger.com/upload/imbo/up/2026/12//202612041901421351962033140883.png",
+    "link": "https://order.nobrandburger.com/event/",
+    "startDate": "2026-12-08",
+    "endDate": "2027-02-28",
+    "isOngoingText": "진행중",
+    "category": "신메뉴",
+    "ongoing": true,
+    "daysLeft": 82,
+    "isNew": true
   },
   {
     "brand": "NOBRANDBURGER",
@@ -511,7 +526,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 122,
+    "daysLeft": 121,
     "isNew": false
   },
   {
@@ -525,7 +540,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 169,
+    "daysLeft": 168,
     "isNew": false
   },
   {
@@ -539,7 +554,7 @@
     "isOngoingText": "진행중",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 389,
+    "daysLeft": 388,
     "isNew": false
   },
   {
@@ -553,7 +568,7 @@
     "isOngoingText": "진행중",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 8698,
+    "daysLeft": 8697,
     "isNew": false
   },
   {
@@ -567,7 +582,7 @@
     "isOngoingText": "진행중",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 26687,
+    "daysLeft": 26686,
     "isNew": false
   },
   {
@@ -581,7 +596,7 @@
     "isOngoingText": "진행중",
     "category": "멤버십･앱",
     "ongoing": true,
-    "daysLeft": 26687,
+    "daysLeft": 26686,
     "isNew": false
   },
   {
@@ -594,7 +609,7 @@
     "endDate": "9999-04-01",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 2911828,
+    "daysLeft": 2911827,
     "isNew": false
   },
   {
@@ -607,7 +622,7 @@
     "endDate": "9999-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912102,
+    "daysLeft": 2912101,
     "isNew": false
   },
   {
@@ -620,7 +635,7 @@
     "endDate": "9999-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912102,
+    "daysLeft": 2912101,
     "isNew": false
   },
   {
@@ -633,7 +648,7 @@
     "endDate": "9999-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912102,
+    "daysLeft": 2912101,
     "isNew": false
   },
   {
@@ -646,7 +661,7 @@
     "endDate": "9999-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912102,
+    "daysLeft": 2912101,
     "isNew": false
   },
   {
@@ -659,7 +674,7 @@
     "endDate": "9999-12-31",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 2912102,
+    "daysLeft": 2912101,
     "isNew": false
   },
   {
@@ -673,7 +688,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912102,
+    "daysLeft": 2912101,
     "isNew": false
   },
   {
@@ -687,7 +702,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912102,
+    "daysLeft": 2912101,
     "isNew": false
   },
   {
@@ -701,7 +716,7 @@
     "isOngoingText": "진행중",
     "category": "배달",
     "ongoing": true,
-    "daysLeft": 2912102,
+    "daysLeft": 2912101,
     "isNew": false
   },
   {
@@ -715,7 +730,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912102,
+    "daysLeft": 2912101,
     "isNew": false
   },
   {
@@ -729,7 +744,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912102,
+    "daysLeft": 2912101,
     "isNew": false
   },
   {
@@ -743,7 +758,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912102,
+    "daysLeft": 2912101,
     "isNew": false
   },
   {
@@ -757,7 +772,7 @@
     "isOngoingText": "진행중",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 2912102,
+    "daysLeft": 2912101,
     "isNew": false
   },
   {
@@ -771,7 +786,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 2912102,
+    "daysLeft": 2912101,
     "isNew": false
   },
   {
@@ -785,7 +800,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912102,
+    "daysLeft": 2912101,
     "isNew": false
   },
   {
