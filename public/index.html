@@ -37,10 +37,6 @@
                             <span class="w-1.5 h-1.5 rounded-full bg-red-500"></span>
                             <span id="endingTodayBannerText"></span>
                         </button>
-                        <a id="promoChip" href="#" onclick="onPromoChipClick()" class="hidden items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full bg-white border border-gray-100 shadow-sm shrink-0 active:scale-95 transition">
-                            <img id="promoChipIcon" alt="" width="26" height="26" onerror="this.style.display='none'" class="w-[26px] h-[26px] rounded-full shrink-0 object-cover">
-                            <span class="leading-tight text-left"><span id="promoChipName" class="block text-[11px] font-black text-gray-800 whitespace-nowrap"></span><span class="block text-[9px] text-gray-400 font-bold whitespace-nowrap">바로가기</span></span>
-                        </a>
                     </div>
                 </div>
 
@@ -284,7 +280,7 @@
                         <p class="text-[11px] font-bold text-gray-400 mb-1.5">앱 정보</p>
                         <div class="bg-gray-50 rounded-xl p-3 flex flex-col gap-1.5 text-xs">
                             <div class="flex justify-between"><span class="text-gray-500">버전</span><span class="font-bold text-gray-700">1.0.0</span></div>
-                            <div class="flex justify-between items-center"><span class="text-gray-500">행사·매장 데이터</span><span class="font-bold text-gray-700 text-right">매일 새벽 3시<br>자동 갱신</span></div>
+                            <div class="flex justify-between items-center"><span class="text-gray-500">행사·매장 데이터</span><span id="dataUpdatedText" class="font-bold text-gray-700 text-right">최근 데이터 확인 중</span></div>
                         </div>
                     </div>
                     <div>
@@ -293,7 +289,8 @@
                     </div>
                     <div>
                         <p class="text-[11px] font-bold text-gray-400 mb-1.5">알림</p>
-                        <button onclick="requestNotifications()" class="w-full py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-600"><i class="fa-regular fa-bell mr-1"></i>새 행사 알림 받기</button>
+                        <p id="notificationStatusText" class="text-[11px] text-gray-500 mb-1.5">알림 상태를 확인하고 있어요.</p>
+                        <button onclick="requestNotifications()" class="w-full py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-600"><i class="fa-regular fa-bell mr-1"></i><span id="notificationButtonText">새 행사 알림 받기</span></button>
                     </div>
                     <button onclick="reopenOnboarding()" class="w-full py-2.5 rounded-xl border border-gray-200 text-xs font-bold text-gray-600">시작 안내 다시 보기</button>
                     <button onclick="closeSettings()" class="w-full py-3 rounded-xl bg-gray-900 text-white font-bold text-sm">확인</button>

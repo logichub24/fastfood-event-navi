@@ -141,6 +141,22 @@
         // 네트워크 실패를 "행사가 없음"으로 보여주면 사용자가 오해하고 다시 시도할 방법도 없다.
         // 로드 실패 여부를 따로 들고 있다가 renderDeals에서 Empty와 다른 화면을 보여준다.
         let dealsLoadFailed = false;
+        let dealsUpdatedAt = '';
+
+        function syncDataUpdateStatus() {
+            const el = document.getElementById('dataUpdatedText');
+            if (!el) return;
+            if (!dealsUpdatedAt) {
+                el.textContent = '매일 새벽 3시\n자동 갱신';
+                return;
+            }
+            const updated = new Date(dealsUpdatedAt);
+            if (Number.isNaN(updated.getTime())) return;
+            const label = new Intl.DateTimeFormat('ko-KR', {
+                timeZone: 'Asia/Seoul', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false,
+            }).format(updated);
+            el.textContent = `${label} 기준`;
+        }
 
         function setListState(state) {
             const map = { loading: 'loadingState', error: 'errorState', empty: 'emptyState' };
@@ -166,11 +182,15 @@
                 const data = await res.json();
                 if (!Array.isArray(data)) throw new Error('예상과 다른 응답 형식');
                 ALL_DEALS = data;
+                dealsUpdatedAt = res.headers.get('last-modified') || '';
+                window.tossLog?.('impression', { log_name: 'data_load', result: 'success', deal_count: ALL_DEALS.length, has_updated_at: !!dealsUpdatedAt });
             } catch (e) {
                 // 이전에 받아둔 목록이 있으면 그대로 두고, 없을 때만 오류 화면으로 넘긴다.
                 if (ALL_DEALS.length === 0) dealsLoadFailed = true;
                 console.error('deals.json 로드 실패', e);
+                window.tossLog?.('impression', { log_name: 'data_load', result: 'failed' });
             }
+            syncDataUpdateStatus();
             updateSinceLastVisit();
             logVisit();
             renderBrands();
@@ -606,63 +626,6 @@
 
         // 뷰포트에 들어온 카드만 .in-view를 붙여 애니메이션을 돌린다 (오프스크린 카드는 일시정지).
         let cardObserver = null;
-        // 같은 사용자층(행사·할인을 찾는 사람)을 공유하는 자체 앱. 상단 회전 칩에서만 노출한다.
-        const OTHER_APPS = [
-            { id: 'cvs-event-navi', name: '편의점 행사', icon: 'https://static.toss.im/appsintoss/32449/88cb5d09-28bb-4f89-b645-e81c622d8a8f.png' },
-            { id: 'cafe-event-map', name: '카페행사맵', icon: 'https://static.toss.im/appsintoss/32449/0bca3067-b954-439c-a16c-5f5c8ec2db6f.png' },
-        ];
-
-        // ===== 상단 회전 칩 =====
-        const PROMO_ROTATE_MS = 4000;
-        let promoIndex = 0;
-        let promoTimer = null;
-        const promoSeen = new Set(); // 노출은 앱당 1회만 기록 (회전할 때마다 쌓이면 클릭률이 무의미해진다)
-
-        function paintPromoChip() {
-            const app = OTHER_APPS[promoIndex];
-            const chip = document.getElementById('promoChip');
-            chip.href = `intoss://${app.id}`;
-            chip.setAttribute('aria-label', `${app.name} 앱 열기`);
-            document.getElementById('promoChipName').textContent = app.name;
-            const icon = document.getElementById('promoChipIcon');
-            if (icon.getAttribute('src') !== app.icon) {
-                icon.style.display = ''; // 이전 앱 아이콘이 실패해 숨겨졌더라도 새 아이콘은 다시 시도한다
-                icon.src = app.icon;
-            }
-            if (!promoSeen.has(app.id)) {
-                promoSeen.add(app.id);
-                window.tossLog?.('impression', { log_name: `cross_promo_top_${app.id.replace(/-/g, '_')}` });
-            }
-        }
-
-        function stopPromoRotation() {
-            if (promoTimer) { clearInterval(promoTimer); promoTimer = null; }
-        }
-
-        function startPromoChip() {
-            const chip = document.getElementById('promoChip');
-            if (!chip || OTHER_APPS.length === 0) return;
-            chip.classList.remove('hidden');
-            chip.classList.add('flex');
-            paintPromoChip();
-            if (OTHER_APPS.length < 2) return;
-            promoTimer = setInterval(() => {
-                if (document.visibilityState !== 'visible') return;
-                promoIndex = (promoIndex + 1) % OTHER_APPS.length;
-                paintPromoChip();
-            }, PROMO_ROTATE_MS);
-            chip.addEventListener('pointerdown', stopPromoRotation);
-        }
-
-        function onPromoChipClick() {
-            stopPromoRotation();
-            const app = OTHER_APPS[promoIndex];
-            window.tossLog?.('click', {
-                log_name: `cross_promo_top_${app.id.replace(/-/g, '_')}`,
-                max_card: maxCardSeen,
-            });
-        }
-
         // 스크롤 깊이 계측. 체류 34초가 "못 찾고 이탈"인지 "빠르게 훑고 찾음"인지 지금은 구분할 수 없다.
         // 몇 번째 카드까지 봤는지를 구간으로 남기면 카드 크기·첫 화면·재방문 중 무엇이 병목인지 갈린다.
         // 값을 파라미터로만 보내면 콘솔이 파라미터 분포를 못 보여줄 때 무용지물이라 이벤트 이름에 구간을 넣는다.
@@ -793,7 +756,7 @@
                         <button onclick="shareDeal('${dealKey(d)}')" class="py-3 rounded-xl font-bold text-sm bg-gray-50 border border-gray-200 text-gray-600"><i class="fa-solid fa-share-nodes mr-1"></i>공유하기</button>
                     </div>
                     <button onclick="viewBrandStores('${d.brand}')" class="w-full mt-2 py-3 rounded-xl font-bold text-sm border border-orange-200 bg-orange-50 text-orange-700"><i class="fa-solid fa-map-location-dot mr-1"></i>${b.text} 내 주변 매장 보기</button>
-                    <a href="${d.link}" target="_blank" rel="noopener" class="block text-center mt-2 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-orange-500 to-red-500 text-white shadow"><i class="fa-solid fa-arrow-up-right-from-square mr-1.5 text-xs"></i>공식 이벤트 보기</a>
+                    <a href="${d.link}" target="_blank" rel="noopener" onclick="logOfficialEventOpen('${d.brand}')" class="block text-center mt-2 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-orange-500 to-red-500 text-white shadow"><i class="fa-solid fa-arrow-up-right-from-square mr-1.5 text-xs"></i>공식 이벤트 보기</a>
                     <div class="mt-4 bg-gray-50 rounded-xl p-3.5">
                         <p class="text-[11px] font-bold text-gray-600 mb-1.5"><i class="fa-solid fa-circle-info mr-1 text-gray-400"></i>행사 안내</p>
                         <ul class="text-[11px] text-gray-500 leading-relaxed flex flex-col gap-0.5">
@@ -810,6 +773,10 @@
         function closeDetailSheet() {
             document.getElementById('detailSheetBg').classList.remove('active');
             document.getElementById('detailSheet').classList.remove('active');
+        }
+
+        function logOfficialEventOpen(brand) {
+            window.tossLog?.('click', { log_name: 'deal_official_event', brand });
         }
 
         const MEAL_CHOICES = {
@@ -1568,7 +1535,19 @@
         const ONBOARDING_SEEN_KEY = 'ff_onboarding_seen';
 
         function openSettings() {
+            syncDataUpdateStatus();
+            syncNotificationSetting();
             document.getElementById('settingsBg').classList.add('active');
+        }
+
+        function syncNotificationSetting() {
+            const ready = window.tossNotificationReady === true;
+            const status = document.getElementById('notificationStatusText');
+            const label = document.getElementById('notificationButtonText');
+            if (status) status.textContent = ready
+                ? '찜한 브랜드의 새 행사와 마감 임박 소식을 받을 수 있어요.'
+                : '알림 발송 기능을 준비하고 있어요.';
+            if (label) label.textContent = ready ? '새 행사 알림 받기' : '알림 발송 준비 중';
         }
         function closeSettings() {
             document.getElementById('settingsBg').classList.remove('active');
@@ -1666,7 +1645,6 @@
         };
 
         updateLikedBadge();
-        startPromoChip();
         loadDeals().then(applyDeepLink); // 특정 행사로 바로 열기는 ALL_DEALS가 로드된 뒤에만 가능
         maybeShowFirstNotice();
         fetchWeatherChip();
