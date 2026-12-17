@@ -9,7 +9,7 @@
     "endDate": "2026-12-18",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 1,
+    "daysLeft": 0,
     "isNew": false
   },
   {
@@ -22,7 +22,7 @@
     "endDate": "2026-12-20",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 3,
+    "daysLeft": 2,
     "isNew": false
   },
   {
@@ -35,7 +35,7 @@
     "endDate": "2026-12-20",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 3,
+    "daysLeft": 2,
     "isNew": false
   },
   {
@@ -49,7 +49,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 3,
+    "daysLeft": 2,
     "isNew": false
   },
   {
@@ -63,7 +63,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 3,
+    "daysLeft": 2,
     "isNew": false
   },
   {
@@ -77,7 +77,7 @@
     "isOngoingText": "진행중",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 3,
+    "daysLeft": 2,
     "isNew": false
   },
   {
@@ -91,7 +91,7 @@
     "isOngoingText": "진행종료",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 4,
+    "daysLeft": 3,
     "isNew": false
   },
   {
@@ -104,7 +104,7 @@
     "endDate": "2026-12-23",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 6,
+    "daysLeft": 5,
     "isNew": false
   },
   {
@@ -117,7 +117,7 @@
     "endDate": "2026-12-27",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 10,
+    "daysLeft": 9,
     "isNew": false
   },
   {
@@ -130,7 +130,7 @@
     "endDate": "2026-12-27",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 10,
+    "daysLeft": 9,
     "isNew": false
   },
   {
@@ -144,7 +144,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 11,
+    "daysLeft": 10,
     "isNew": false
   },
   {
@@ -157,7 +157,7 @@
     "endDate": "2026-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 14,
+    "daysLeft": 13,
     "isNew": false
   },
   {
@@ -171,7 +171,7 @@
     "isOngoingText": "진행종료",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 14,
+    "daysLeft": 13,
     "isNew": false
   },
   {
@@ -184,7 +184,7 @@
     "endDate": "2026-12-31",
     "category": "세트･콤보",
     "ongoing": true,
-    "daysLeft": 14,
+    "daysLeft": 13,
     "isNew": false
   },
   {
@@ -197,7 +197,7 @@
     "endDate": "2026-12-31",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 14,
+    "daysLeft": 13,
     "isNew": false
   },
   {
@@ -210,7 +210,7 @@
     "endDate": "2026-12-31",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 14,
+    "daysLeft": 13,
     "isNew": false
   },
   {
@@ -223,7 +223,7 @@
     "endDate": "2026-12-31",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 14,
+    "daysLeft": 13,
     "isNew": false
   },
   {
@@ -236,7 +236,7 @@
     "endDate": "2026-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 14,
+    "daysLeft": 13,
     "isNew": false
   },
   {
@@ -249,7 +249,7 @@
     "endDate": "2026-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 14,
+    "daysLeft": 13,
     "isNew": false
   },
   {
@@ -262,7 +262,7 @@
     "endDate": "2026-12-31",
     "category": "세트･콤보",
     "ongoing": true,
-    "daysLeft": 14,
+    "daysLeft": 13,
     "isNew": false
   },
   {
@@ -275,7 +275,7 @@
     "endDate": "2026-12-31",
     "category": "멤버십･앱",
     "ongoing": true,
-    "daysLeft": 14,
+    "daysLeft": 13,
     "isNew": false
   },
   {
@@ -289,7 +289,7 @@
     "isOngoingText": "진행중",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 14,
+    "daysLeft": 13,
     "isNew": false
   },
   {
@@ -303,7 +303,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 14,
+    "daysLeft": 13,
     "isNew": false
   },
   {
@@ -317,8 +317,22 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 14,
+    "daysLeft": 13,
     "isNew": false
+  },
+  {
+    "brand": "KFC",
+    "id": "1143",
+    "title": "[이벤트] 굿즈 응모 이벤트",
+    "image": "https://www.kfckorea.com/nas/event/2026/12/17/UZTTPkHz97Gw.png",
+    "link": "https://www.kfckorea.com/promotion/promotionlist/a801",
+    "startDate": "2026-12-18",
+    "endDate": "2027-01-04",
+    "isOngoingText": "진행중",
+    "category": "쿠폰･할인",
+    "ongoing": true,
+    "daysLeft": 17,
+    "isNew": true
   },
   {
     "brand": "KFC",
@@ -328,10 +342,10 @@
     "link": "https://www.kfckorea.com/promotion/promotionlist/a801",
     "startDate": "2026-12-08",
     "endDate": "2027-01-04",
-    "isOngoingText": "진행종료",
+    "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 18,
+    "daysLeft": 17,
     "isNew": false
   },
   {
@@ -345,7 +359,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 18,
+    "daysLeft": 17,
     "isNew": false
   },
   {
@@ -359,7 +373,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 19,
+    "daysLeft": 18,
     "isNew": false
   },
   {
@@ -373,7 +387,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 19,
+    "daysLeft": 18,
     "isNew": false
   },
   {
@@ -387,7 +401,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 19,
+    "daysLeft": 18,
     "isNew": false
   },
   {
@@ -401,7 +415,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 19,
+    "daysLeft": 18,
     "isNew": false
   },
   {
@@ -414,7 +428,7 @@
     "endDate": "2027-01-10",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 24,
+    "daysLeft": 23,
     "isNew": false
   },
   {
@@ -427,7 +441,7 @@
     "endDate": "2027-01-20",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 34,
+    "daysLeft": 33,
     "isNew": false
   },
   {
@@ -440,7 +454,7 @@
     "endDate": "2027-01-29",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 43,
+    "daysLeft": 42,
     "isNew": false
   },
   {
@@ -454,7 +468,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 45,
+    "daysLeft": 44,
     "isNew": false
   },
   {
@@ -468,7 +482,7 @@
     "isOngoingText": "진행중",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 45,
+    "daysLeft": 44,
     "isNew": false
   },
   {
@@ -482,7 +496,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 47,
+    "daysLeft": 46,
     "isNew": false
   },
   {
@@ -496,7 +510,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 68,
+    "daysLeft": 67,
     "isNew": false
   },
   {
@@ -510,7 +524,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 73,
+    "daysLeft": 72,
     "isNew": false
   },
   {
@@ -524,7 +538,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 73,
+    "daysLeft": 72,
     "isNew": false
   },
   {
@@ -538,7 +552,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 112,
+    "daysLeft": 111,
     "isNew": false
   },
   {
@@ -552,7 +566,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 159,
+    "daysLeft": 158,
     "isNew": false
   },
   {
@@ -566,7 +580,7 @@
     "isOngoingText": "진행중",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 379,
+    "daysLeft": 378,
     "isNew": false
   },
   {
@@ -580,7 +594,7 @@
     "isOngoingText": "진행중",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 8688,
+    "daysLeft": 8687,
     "isNew": false
   },
   {
@@ -594,7 +608,7 @@
     "isOngoingText": "진행중",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 26677,
+    "daysLeft": 26676,
     "isNew": false
   },
   {
@@ -608,7 +622,7 @@
     "isOngoingText": "진행중",
     "category": "멤버십･앱",
     "ongoing": true,
-    "daysLeft": 26677,
+    "daysLeft": 26676,
     "isNew": false
   },
   {
@@ -621,7 +635,7 @@
     "endDate": "9999-04-01",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 2911818,
+    "daysLeft": 2911817,
     "isNew": false
   },
   {
@@ -634,7 +648,7 @@
     "endDate": "9999-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912092,
+    "daysLeft": 2912091,
     "isNew": false
   },
   {
@@ -647,7 +661,7 @@
     "endDate": "9999-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912092,
+    "daysLeft": 2912091,
     "isNew": false
   },
   {
@@ -660,7 +674,7 @@
     "endDate": "9999-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912092,
+    "daysLeft": 2912091,
     "isNew": false
   },
   {
@@ -673,7 +687,7 @@
     "endDate": "9999-12-31",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912092,
+    "daysLeft": 2912091,
     "isNew": false
   },
   {
@@ -686,7 +700,7 @@
     "endDate": "9999-12-31",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 2912092,
+    "daysLeft": 2912091,
     "isNew": false
   },
   {
@@ -700,7 +714,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912092,
+    "daysLeft": 2912091,
     "isNew": false
   },
   {
@@ -714,7 +728,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912092,
+    "daysLeft": 2912091,
     "isNew": false
   },
   {
@@ -728,7 +742,7 @@
     "isOngoingText": "진행중",
     "category": "배달",
     "ongoing": true,
-    "daysLeft": 2912092,
+    "daysLeft": 2912091,
     "isNew": false
   },
   {
@@ -742,8 +756,22 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912092,
+    "daysLeft": 2912091,
     "isNew": false
+  },
+  {
+    "brand": "BURGERKING",
+    "id": "1895",
+    "title": "오직 플레임그라운드에서만! 시그니처 메뉴 신규 출시!",
+    "image": "https://mob-prd.burgerking.co.kr/images/event/app/list/2026/12/17/db2e77b8-5ecc-4f81-9022-c50f561204e1.png",
+    "link": "https://www.burgerking.co.kr/event/ongoing",
+    "startDate": "2026-12-18",
+    "endDate": "9999-12-31",
+    "isOngoingText": "진행중",
+    "category": "신메뉴",
+    "ongoing": true,
+    "daysLeft": 2912091,
+    "isNew": true
   },
   {
     "brand": "BURGERKING",
@@ -756,7 +784,7 @@
     "isOngoingText": "진행중",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 2912092,
+    "daysLeft": 2912091,
     "isNew": false
   },
   {
@@ -770,7 +798,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912092,
+    "daysLeft": 2912091,
     "isNew": false
   },
   {
@@ -784,7 +812,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912092,
+    "daysLeft": 2912091,
     "isNew": false
   },
   {
@@ -798,7 +826,7 @@
     "isOngoingText": "진행중",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 2912092,
+    "daysLeft": 2912091,
     "isNew": false
   },
   {
@@ -812,7 +840,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 2912092,
+    "daysLeft": 2912091,
     "isNew": false
   },
   {
@@ -826,7 +854,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 2912092,
+    "daysLeft": 2912091,
     "isNew": false
   },
   {
