@@ -7,13 +7,31 @@ const ENDPOINT = 'https://www.lotteeatz.com/event/main/eventListAjax';
 const SITE = 'https://www.lotteeatz.com';
 const DIVCD_LOTTERIA = '10';
 
+const BROWSER_HEADERS = {
+  'User-Agent':
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  Accept: 'text/html, */*; q=0.01',
+  'Accept-Language': 'ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7',
+  'X-Requested-With': 'XMLHttpRequest',
+  Origin: SITE,
+  Referer: `${SITE}/event/eventList?divcd=${DIVCD_LOTTERIA}`,
+};
+
+const REQUEST_TIMEOUT_MS = 30000;
+
+// ⚠️ 2026-12-24 GitHub Actions 러너(20.168.119.82)에서 확인:
+// 롯데잇츠는 Imperva WAF 뒤에 있고, 러너 IP대해 아래 JSON을 403으로 돌려준다.
+//   {"errorCode":"16","description":"This request was blocked by our security service","clientIp":"20.168.…"}
+// 브라우저 헤더를 갖춰도 GET 홈페이지부터 막히므로 헤더로 해결되지 않는다.
+// (2026-08에는 Actions에서 수집됐으나 이후 Imperva 차단 정책이 강화된 것으로 보임)
+// 실패 시 runAll.js가 전날 데이터로 대체하고 Actions 요약에 경고를 남긴다.
 async function fetchPage(page) {
   const { data } = await axios.post(
     ENDPOINT,
     { divcd: DIVCD_LOTTERIA, page, eventSttusCode: '' },
     {
-      headers: { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0' },
-      timeout: 15000,
+      headers: { ...BROWSER_HEADERS, 'Content-Type': 'application/json' },
+      timeout: REQUEST_TIMEOUT_MS,
     }
   );
   const $ = cheerio.load(data);

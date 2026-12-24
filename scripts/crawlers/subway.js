@@ -4,27 +4,34 @@ const axios = require('axios');
 const URL = 'https://www.subway.co.kr/ajaxEventList';
 const SITE = 'https://www.subway.co.kr';
 
-// 최소 UA로는 봇으로 판정돼 막히는 사이트가 있어 실제 브라우저 UA를 쓴다.
+// 최소 UA로는 봇으로 판정돼 막히는 사이트가 있어 실제 브라우저 UA·헤더를 쓴다.
 const BROWSER_UA =
-  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
+const BROWSER_HEADERS = {
+  'User-Agent': BROWSER_UA,
+  Accept: 'application/json, text/javascript, */*; q=0.01',
+  'Accept-Language': 'ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7',
+  'X-Requested-With': 'XMLHttpRequest',
+  Referer: `${SITE}/eventList`,
+  Origin: SITE,
+};
+
+const REQUEST_TIMEOUT_MS = 60000;
+
+// ⚠️ 2026-12-24 GitHub Actions 러너(20.168.119.82)에서 확인한 결과,
+// 서브웨이는 헤더와 무관하게 러너 IP를 서버 단에서 막는다.
+//   GET /, GET /eventList, POST /ajaxEventList 모두 Apache 기본 403 페이지(520바이트).
+//   같은 요청이 해외 일반 호스트에서는 200으로 응답한다 → Azure 러너 IP 대역 차단.
+// 헤더·타임아웃은 차단이 풀렸을 때 바로 동작하도록 최신 상태로 유지하고,
+// 실패 시 runAll.js가 전날 데이터로 대체하며 Actions 요약에 경고를 남긴다.
 async function crawlSubway() {
   const { data } = await axios.post(
     URL,
     { page: 1, eventState: 'Y' },
     {
-      // 'Mozilla/5.0'만 보내면 GitHub Actions에서 403으로 막힌다(로컬은 통과).
-      // 실제 브라우저가 보내는 헤더 묶음을 갖춰야 통과한다.
-      headers: {
-        'Content-Type': 'application/json',
-        'User-Agent': BROWSER_UA,
-        'Accept': 'application/json, text/javascript, */*; q=0.01',
-        'Accept-Language': 'ko-KR,ko;q=0.9,en-US;q=0.8',
-        'X-Requested-With': 'XMLHttpRequest',
-        'Referer': `${SITE}/eventList`,
-        'Origin': SITE,
-      },
-      timeout: 30000,
+      headers: { ...BROWSER_HEADERS, 'Content-Type': 'application/json' },
+      timeout: REQUEST_TIMEOUT_MS,
     }
   );
 

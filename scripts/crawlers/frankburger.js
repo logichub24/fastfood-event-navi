@@ -5,6 +5,26 @@ const cheerio = require('cheerio');
 const URL = 'https://frankburger.co.kr/board/index.php?board=event_01&tab=1';
 const SITE = 'https://frankburger.co.kr';
 
+// 목록의 기간 표기는 두 가지다.
+//   '2026/12/16 ~ 2026/12/31'  -> 시작·종료 모두 있음
+//   '2026/12/16 ~ 종료시까지'   -> 시작일만 있고 종료일 없음(상시)
+// 종료일이 없는 상시 행사는 그동안 날짜 파싱에 실패해 startDate/endDate가 둘 다 null로
+// 저장됐고, 그 결과 "날짜 없는 상시"로만 보였다. 시작일은 살리고 종료일만 null로 둔다.
+function parsePeriod(text) {
+  const full = text.match(/(\d{4})\/(\d{2})\/(\d{2})\s*~\s*(\d{4})\/(\d{2})\/(\d{2})/);
+  if (full) {
+    return {
+      startDate: `${full[1]}-${full[2]}-${full[3]}`,
+      endDate: `${full[4]}-${full[5]}-${full[6]}`,
+    };
+  }
+  const open = text.match(/(\d{4})\/(\d{2})\/(\d{2})\s*~\s*(?:종료\s*시까지|상시)/);
+  if (open) {
+    return { startDate: `${open[1]}-${open[2]}-${open[3]}`, endDate: null };
+  }
+  return { startDate: null, endDate: null };
+}
+
 async function crawlFrankburger() {
   const { data } = await axios.get(URL, {
     headers: { 'User-Agent': 'Mozilla/5.0' },
@@ -19,9 +39,7 @@ async function crawlFrankburger() {
     if (!title) return;
 
     const descText = $el.find('.board_list_desc').first().text().replace(/\s+/g, ' ').trim();
-    const dateMatch = descText.match(/(\d{4})\/(\d{2})\/(\d{2})\s*~\s*(\d{4})\/(\d{2})\/(\d{2})/);
-    const startDate = dateMatch ? `${dateMatch[1]}-${dateMatch[2]}-${dateMatch[3]}` : null;
-    const endDate = dateMatch ? `${dateMatch[4]}-${dateMatch[5]}-${dateMatch[6]}` : null;
+    const { startDate, endDate } = parsePeriod(descText);
 
     const rawImg = $el.find('.board_list_thumb img').attr('src') || '';
     const image = rawImg.startsWith('http') ? rawImg : SITE + rawImg;
@@ -44,7 +62,7 @@ async function crawlFrankburger() {
   return items;
 }
 
-module.exports = { crawlFrankburger };
+module.exports = { crawlFrankburger, parsePeriod };
 
 if (require.main === module) {
   crawlFrankburger().then((items) => {

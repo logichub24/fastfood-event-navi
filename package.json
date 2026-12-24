@@ -9,6 +9,7 @@
     "crawl:kfc": "node scripts/crawlers/kfc.js",
     "crawl:lotteria": "node scripts/crawlers/lotteria.js",
     "crawl:momstouch": "node scripts/crawlers/momstouch.js",
+    "test:hygiene": "node scripts/test-data-hygiene.js",
     "sync:stores": "node scripts/storeLocations.js",
     "build:toss": "node scripts/build-toss.js",
     "dev": "node scripts/build-toss.js",
