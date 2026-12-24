@@ -42,6 +42,9 @@ const BRAND_LABELS = {
 // 낡은 안내문이 목록에 영구히 남으므로 정리 대상으로 본다.
 const SENTINEL_END_MIN_YEAR = 2050;
 const STALE_PERMANENT_MONTHS = 24;
+// 시작일이 24개월을 넘겼지만 지금도 유효한 상시 혜택은 명시적으로 유지한다.
+// 예: 롯데리아 '10:30부터 14시 리아런치 할인!' (2023-04-14~상시, 현재도 진행 중)
+const STALE_EXCEPTIONS = [/리아런치/];
 
 function decodeEntities(str) {
   return str.replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, (m, code) => {
@@ -87,6 +90,9 @@ function isSentinelEndDate(endDate) {
 // - 제목에 현재 연도보다 오래된 연도가 명시됨: 예 '2022년 맥윙 … 출시!'
 // - 종료일 없음/센티널(2050년 이후)인 상시 행사인데 시작일이 24개월보다 오래됨.
 function staleReason(item, today) {
+  const title = String(item.title || '');
+  if (STALE_EXCEPTIONS.some((re) => re.test(title))) return null;
+
   const startDate = item.startDate || null;
   const endDate = item.endDate || null;
   if (!startDate && !endDate) return 'no-dates';
