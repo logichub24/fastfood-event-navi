@@ -47,6 +47,33 @@
 
         function dealKey(d) { return `${d.brand}:${d.id}`; }
 
+        // 크롤 소스(맥도날드 등)가 제목에 섞어 보내는 HTML 태그·엔티티를 화면에 그대로 그리지 않도록
+        // 먼저 태그를 걷어내고, innerHTML에 넣을 때는 한 번 더 이스케이프한다.
+        // (예: '겉은 바삭 속은 쫄깃! 2022년 맥윙<sub>™</sub> 출시!' 같은 제목이 태그로 깨지지 않게)
+        function stripHtmlText(raw) {
+            if (typeof raw !== 'string') return '';
+            return raw
+                .replace(/<\s*br\s*\/?\s*>/gi, ' ')
+                .replace(/<[^>]*>/g, '')
+                .replace(/&nbsp;/g, ' ')
+                .replace(/&lt;/g, '<')
+                .replace(/&gt;/g, '>')
+                .replace(/&quot;/g, '"')
+                .replace(/&#39;/g, "'")
+                .replace(/&amp;/g, '&')
+                .replace(/[\u200B-\u200D\uFEFF]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function escapeHtml(raw) {
+            return String(raw ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+        }
+
+        function dealTitleHtml(d) {
+            return escapeHtml(stripHtmlText(d.title));
+        }
+
         // 최근 본 행사는 추천에서만 약하게 뒤로 보내며, 찜 데이터와 분리한다.
         const VIEWED_STORAGE_KEY = 'ff_viewed_deals';
         const VIEWED_LIMIT = 80;
@@ -181,7 +208,8 @@
                 if (!res.ok) throw new Error('HTTP ' + res.status);
                 const data = await res.json();
                 if (!Array.isArray(data)) throw new Error('예상과 다른 응답 형식');
-                ALL_DEALS = data;
+                // 예전 크롤이 남긴 HTML 태그가 데이터에 남아 있어도 화면에는 순수 텍스트로만 보이게 한다.
+                ALL_DEALS = data.map((d) => ({ ...d, title: stripHtmlText(d.title) }));
                 dealsUpdatedAt = res.headers.get('last-modified') || '';
                 window.tossLog?.('impression', { log_name: 'data_load', result: 'success', deal_count: ALL_DEALS.length, has_updated_at: !!dealsUpdatedAt });
             } catch (e) {
@@ -543,7 +571,7 @@
                     const b = BRAND_INFO[d.brand] || { text: d.brand, emoji: '🍽️' };
                     return `<button onclick="openDiscoveryDeal('${dealKey(d)}', ${i + 1})" class="discovery-card" aria-label="${b.text} 행사 상세 보기">
                         <span class="block text-[11px] font-bold text-orange-700 truncate">${b.emoji} ${b.text}</span>
-                        <span class="discovery-title mt-0.5 text-[12px] font-black leading-snug text-gray-900">${d.title}</span>
+                        <span class="discovery-title mt-0.5 text-[12px] font-black leading-snug text-gray-900">${dealTitleHtml(d)}</span>
                         <span class="mt-1 block text-[10px] font-bold text-orange-600">${discoveryReason(d)}</span>
                         <span class="mt-0.5 block text-[9px] text-gray-400">상세 확인 시 광고가 나올 수 있어요</span>
                     </button>`;
@@ -592,7 +620,7 @@
                     <button onclick="event.stopPropagation(); toggleLike('${dealKey(d)}')" class="heart-btn ${liked ? 'liked' : ''} absolute bottom-2 right-2 w-7 h-7 bg-white/90 rounded-full flex items-center justify-center shadow"><i class="fa-regular fa-heart text-gray-400 text-xs"></i></button>
                 </div>
                 <div class="px-3.5 pt-2.5 pb-2">
-                    <p class="text-[15px] font-black text-gray-900 leading-normal line-clamp-2 tracking-tight">${d.title}</p>
+                    <p class="text-[15px] font-black text-gray-900 leading-normal line-clamp-2 tracking-tight">${dealTitleHtml(d)}</p>
                     <div class="flex items-center justify-between mt-1.5">
                         <p class="text-[10px] text-gray-400 font-medium"><i class="fa-regular fa-clock mr-1"></i>${period}</p>
                         <p class="text-[9px] text-gray-400">상세 확인 시 광고가 나올 수 있어요</p>
@@ -728,7 +756,6 @@
             renderDailyDiscovery();
             window.tossLog?.('click', { log_name: 'deal_detail', brand: d.brand, category: d.category, is_new: !!d.isNew });
             maybeHintLike();
-            if (triggerAd) window.onAdTrigger?.('detail'); // 사용자가 선택한 상세 진입에서만 광고를 연다.
             const b = BRAND_INFO[d.brand] || { text: d.brand, emoji: '🍽️' };
             const dday = ddayText(d.daysLeft);
             const period = d.startDate && d.endDate ? `${d.startDate} ~ ${d.endDate}` : '상시 진행';
@@ -751,7 +778,7 @@
                         <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${b.bg} ${b.color}">${b.emoji} ${b.text}</span>
                         ${dealBadges(d).map((t) => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-100 text-gray-600">${t}</span>`).join('')}
                     </div>
-                    <h2 class="text-lg font-black mt-2 leading-snug">${d.title}</h2>
+                    <h2 class="text-lg font-black mt-2 leading-snug">${dealTitleHtml(d)}</h2>
                     <p class="text-xs text-gray-500 mt-2"><i class="fa-regular fa-clock mr-1"></i>${period} <span class="ml-1 px-1.5 py-0.5 rounded ${dday.cls} font-bold">${dday.text}</span></p>
                     <div class="grid grid-cols-2 gap-2 mt-5">
                         <button onclick="toggleLike('${dealKey(d)}'); openDetail('${dealKey(d)}', false)" class="py-3 rounded-xl font-bold text-sm border ${likedIds.has(dealKey(d)) ? 'bg-red-50 border-red-200 text-red-600' : 'bg-gray-50 border-gray-200 text-gray-600'}"><i class="fa-solid fa-heart mr-1"></i>${likedIds.has(dealKey(d)) ? '찜 완료' : '찜하기'}</button>
@@ -770,6 +797,11 @@
                 </div>`;
             document.getElementById('detailSheetBg').classList.add('active');
             document.getElementById('detailSheet').classList.add('active');
+            // 상세 화면을 먼저 띄운 뒤 광고를 시도한다. 첫 상세 진입은 ads.js 규칙(skipFirst:1)이 건너뛰고,
+            // 광고 로드·표시 실패(1005 포함)는 onAdTrigger 내부에서 삼켜 화면 전환을 막지 않는다.
+            if (triggerAd) {
+                try { window.onAdTrigger?.('detail'); } catch (e) {}
+            }
         }
 
         function closeDetailSheet() {
@@ -808,7 +840,7 @@
                 <p class="mt-4 text-xs font-bold text-gray-500">${choice.label} 좋다면 이 행사부터 확인해보세요.</p>
                 <div class="mt-2 flex flex-col gap-2">${recommendations.map((d) => {
                     const b = BRAND_INFO[d.brand] || { text: d.brand, emoji: '🍽️' };
-                    return `<button onclick="closeMealChoice(); openDetail('${dealKey(d)}')" class="w-full text-left p-3 rounded-xl bg-gray-50 border border-gray-100 active:bg-orange-50"><span class="text-xs font-black text-gray-900">${b.emoji} ${b.text}</span><span class="block mt-0.5 text-xs text-gray-600">${d.title}</span><span class="block mt-1 text-[10px] text-gray-400">상세 확인 시 광고가 나올 수 있어요</span></button>`;
+                    return `<button onclick="closeMealChoice(); openDetail('${dealKey(d)}')" class="w-full text-left p-3 rounded-xl bg-gray-50 border border-gray-100 active:bg-orange-50"><span class="text-xs font-black text-gray-900">${b.emoji} ${b.text}</span><span class="block mt-0.5 text-xs text-gray-600">${dealTitleHtml(d)}</span><span class="block mt-1 text-[10px] text-gray-400">상세 확인 시 광고가 나올 수 있어요</span></button>`;
                 }).join('')}</div>`;
             window.tossLog?.('click', { log_name: 'meal_choice_select', choice: type, result_count: matched.length });
         }

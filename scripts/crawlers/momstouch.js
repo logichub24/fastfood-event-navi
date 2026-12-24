@@ -5,17 +5,21 @@ const cheerio = require('cheerio');
 const URL = 'https://momstouch.co.kr/promotion/list.php?s_level=Y';
 const SITE = 'https://momstouch.co.kr';
 
+// 응답이 느린 사이트라 여유를 준다. 2026-12-24 GitHub Actions 러너(20.96.174.92)에서
+// 45초를 기다려도 연결 자체가 열리지 않았다(ECONNABORTED). 맘스터치는 가비아 호스팅
+// 단일 IP(103.219.125.74)로, 해외 데이터센터 IP의 TCP 연결을 버리는 것으로 보인다.
+// 같은 시각 일반 인터넷 경로에서는 페이지가 정상 응답한다 → 사이트 다운이 아니라 IP 차단.
+const REQUEST_TIMEOUT_MS = 60000;
+
 async function crawlMomstouch() {
   const { data } = await axios.get(URL, {
-    // GitHub Actions에서 15초로는 매번 타임아웃이 나 전날 데이터로 대체되고 있었다.
-    // 응답이 느린 사이트라 여유를 주고, 브라우저 헤더를 갖춰 차단 가능성도 줄인다.
     headers: {
       'User-Agent':
-        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36',
-      'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-      'Accept-Language': 'ko-KR,ko;q=0.9,en-US;q=0.8',
+        'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+      Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+      'Accept-Language': 'ko-KR,ko;q=0.9,en-US;q=0.8,en;q=0.7',
     },
-    timeout: 30000,
+    timeout: REQUEST_TIMEOUT_MS,
   });
   const $ = cheerio.load(data);
   const items = [];
