@@ -33,7 +33,9 @@ assert.strictEqual(staleReason({ title: '2024년 맥도날드 패밀리 워킹 �
 assert.strictEqual(staleReason({ title: '2026 버거킹 어워즈', startDate: '2026-12-21', endDate: '2026-12-27' }, TODAY), null);
 // 상시(센티널/종료일 없음)인데 24개월 넘게 된 시작일
 assert.strictEqual(staleReason({ title: '24시간 딜리버리', startDate: '2020-07-10', endDate: '9999-12-31' }, TODAY), 'stale-permanent:2020-07-10');
-assert.strictEqual(staleReason({ title: '리아런치', startDate: '2023-04-14', endDate: '9999-12-31' }, TODAY), 'stale-permanent:2023-04-14');
+// 명시적 예외: 롯데리아 리아런치는 24개월이 지났어도 지금도 유효한 상시 할인이라 유지
+assert.strictEqual(staleReason({ title: '10:30부터 14시 리아런치 할인!', startDate: '2023-04-14', endDate: '9999-12-31' }, TODAY), null);
+assert.strictEqual(staleReason({ brand: 'LOTTERIA', title: '10:30부터 14시 리아런치 할인!', startDate: '2023-04-14', endDate: '9999-12-31' }, TODAY), null);
 // 24개월 안쪽의 상시는 유지
 assert.strictEqual(staleReason({ title: '신규 회원 가입 혜택', startDate: '2025-01-01', endDate: '2099-12-31' }, TODAY), null);
 assert.strictEqual(staleReason({ title: 'Flame 적립', startDate: '2025-12-22', endDate: '2050-09-30' }, TODAY), null);
