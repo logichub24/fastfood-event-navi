@@ -2,6 +2,32 @@
 
 ---
 
+# 2026-12-29 — 전면광고 사전 안내 (앱인토스 반려 20261225-19 대응, SDK 3.1.1 브랜치)
+
+## 배경
+- 앱인토스 심사 반려: "유저가 예상하기 어려운 시점에 광고가 노출돼요. 광고 노출 전에 유저가 인지할 수 있도록 CTA 문구나 UI를 추가해 주세요."
+- UX 피드백: 전면광고가 열리는 버튼(행사 상세·매장찾기 탭·길찾기) 가까이에 광고 안내를 미리 보여 달라.
+
+## 구현 (선택안 A)
+- `ads.js`의 기존 3.1.1 상태 기계(`adState.ready/loading/restricted`·1005 방어·재시도)는 그대로 두고 추가:
+  - `window.getAdGateState(trigger)` / `window.willNextAdTrigger(trigger)` → `due` / `ready` / `willShow`, 상태 변화 시 `toss-ad-state` 이벤트
+  - 광고 회차 + `adState.ready`일 때만 사전 확인 시트(`#adGateBg`)를 먼저 띄우고, '광고 보고 계속' → `showFullScreenAd` → `dismissed`/`failedToShow`/`onError`/60초 안전 타이머 중 먼저 온 것에서 `onProceed` 1회 실행
+  - '닫기'나 토스 뒤로가기(`handleTossBack`)는 광고도 동작도 진행하지 않고 회차 카운트도 소모하지 않음
+  - 광고 미준비·1005 제한(`restricted`) 시에는 시트 없이 바로 진행(기존과 동일)
+- `app.js`에서 `openDetail(key, triggerAd)`는 **사전 확인 후** 상세를 렌더하도록 순서 변경(기존 '상세 먼저 → 광고' 구조 대체). `switchTab('map')`은 `applyTab('map')`을 확인 시트 뒤에 호출.
+- 길찾기 링크는 확인 시트가 열릴 때만 기본 이동을 막고, 광고가 끝나면(또는 오류 시) 임시 `<a target="_blank">` 클릭으로 엽니다.
+- 배지·CTA 문구(토스 앱 `body.in-toss-app`에서만 보임):
+  - 행사 카드·오늘의 발견·먹거리 추천: `광고 포함` → 다음 탭이 광고 회차면 `광고 후 보기`(주황)
+  - 하단 매장찾기 탭: `AD` → `광고 후`
+  - 매장 시트 길찾기: 라벨 `광고 후 길찾기` + `짧은 광고 후 카카오맵으로 이동`
+- `sw.js` 캐시 버전 `fastfood-v3` → `fastfood-v4`.
+
+## 검증
+- Playwright(390×844) + web-framework@3.1.1 브리지 스텁으로 A~F(웹/토스 정상/미준비/1005 제한/show 오류/failedToShow) 통과, 콘솔 에러 0.
+- 실기기 토스 WebView에서 카카오맵 외부 링크 열림은 미검증.
+
+---
+
 # 2026-08-20 — 토스 심사 대응 점검 (SDK 3.x 브랜치)
 
 ## 반려 사유 2건 점검
