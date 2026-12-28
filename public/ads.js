@@ -10,27 +10,69 @@ const AD_CONFIG = {
 
 let interstitialReady = false;
 
+// 광고 상태(로드 완료·노출·닫힘)가 바뀔 때 화면의 '광고' 안내 배지와 CTA 문구가
+// 바로 최신 상태를 반영하도록 커스텀 이벤트를 띄운다. app.js가 이걸 듣는다.
+function notifyAdStateChange() {
+  try {
+    window.dispatchEvent(new CustomEvent('toss-ad-state'));
+  } catch (e) { /* 구형 WebView 등 CustomEvent 미지원이면 배지만 갱신이 늦어질 뿐이다 */ }
+}
+
 function loadInterstitial() {
   if (!loadFullScreenAd.isSupported || !loadFullScreenAd.isSupported()) return;
   loadFullScreenAd({
     options: { adGroupId: AD_CONFIG.interstitial },
-    onEvent: (event) => { if (event.type === 'loaded') interstitialReady = true; },
-    onError: () => { interstitialReady = false; },
+    onEvent: (event) => {
+      if (event.type === 'loaded') {
+        interstitialReady = true;
+        notifyAdStateChange();
+      }
+    },
+    onError: () => {
+      interstitialReady = false;
+      notifyAdStateChange();
+    },
   });
 }
 
-function showInterstitial() {
-  if (!interstitialReady) return;
-  showFullScreenAd({
-    options: { adGroupId: AD_CONFIG.interstitial },
-    onEvent: (event) => {
-      if (event.type === 'dismissed' || event.type === 'failedToShow') {
-        interstitialReady = false;
-        loadInterstitial();
-      }
-    },
-    onError: () => {},
-  });
+// 전면광고를 실제로 띄우고, 광고가 닫히면(또는 실패·오류 시) done을 반드시 한 번만 호출한다.
+// 사용자가 확인 시트에서 '광고 보고 계속'을 누른 뒤에만 불린다.
+function showInterstitial(done) {
+  if (!interstitialReady) { done?.('not-ready'); return; }
+
+  let settled = false;
+  let fallbackTimer = null;
+  const finish = (reason) => {
+    if (settled) return;
+    settled = true;
+    if (fallbackTimer) clearTimeout(fallbackTimer);
+    interstitialReady = false;
+    loadInterstitial(); // 닫힌 뒤 다음 광고를 다시 받아둔다
+    notifyAdStateChange();
+    done?.(reason);
+  };
+
+  // 어떤 이유로든 SDK 이벤트가 끝내 오지 않아도 사용자가 화면에 갇히지 않게 하는 안전장치.
+  // 광고가 실제로 떠 있는 동안 먼저 발동하지 않도록 충분히 길게 잡는다.
+  fallbackTimer = setTimeout(() => finish('timeout'), 60000);
+
+  try {
+    const ret = showFullScreenAd({
+      options: { adGroupId: AD_CONFIG.interstitial },
+      onEvent: (event) => {
+        if (event.type === 'dismissed' || event.type === 'failedToShow') finish(event.type);
+      },
+      onError: () => finish('error'),
+    });
+    if (ret && typeof ret.then === 'function') {
+      // SDK 버전에 따라 Promise를 돌려주면 거절도 실패로 처리한다.
+      ret.then((ok) => { if (ok === false) finish('failedToShow'); }).catch(() => finish('error'));
+    } else if (ret === false) {
+      finish('failedToShow');
+    }
+  } catch (e) {
+    finish('error');
+  }
 }
 
 // 행동 기반 전면광고 트리거.
@@ -50,16 +92,115 @@ const AD_RULES = {
 };
 const adTriggerCounts = {};
 
-window.onAdTrigger = function onAdTrigger(trigger) {
+// 전면광고가 열리기 전에 띄우는 사전 확인 시트 문구.
+// 앱인토스 심사 반려(20261225-19 "유저가 예상하기 어려운 시점에 광고가 노출돼요") 대응으로,
+// 광고를 바로 띄우지 않고 무엇을 하려다 광고를 만나는지 먼저 알리고 선택을 받는다.
+const AD_GATE_COPY = {
+  detail: '행사 상세를 보기 전에',
+  map: '지도를 보기 전에',
+  navigation: '카카오맵 길찾기로 이동하기 전에',
+};
+
+let pendingGate = null; // { trigger, count, onProceed }
+
+function isRuleDue(trigger, count) {
   const rule = AD_RULES[trigger];
-  if (!rule) return;
+  if (!rule) return false;
+  if (count <= rule.skipFirst) return false;
+  return (count - rule.skipFirst - 1) % rule.every === 0;
+}
 
-  const count = (adTriggerCounts[trigger] = (adTriggerCounts[trigger] || 0) + 1);
-  if (count <= rule.skipFirst) return;
-  if ((count - rule.skipFirst - 1) % rule.every !== 0) return;
+function nextAttemptCount(trigger) {
+  return (adTriggerCounts[trigger] || 0) + 1;
+}
 
-  window.tossLog?.('impression', { log_name: `interstitial_${trigger}` });
-  showInterstitial();
+// UI가 '다음 탭에서 광고 안내를 어떻게 보여줄지' 물어보는 창구.
+// due: 규칙상 다음 탭이 광고 회차인지
+// ready: 전면광고가 지금 준비돼 있는지
+// willShow: 다음 탭에서 실제로 사전 확인 시트가 뜨는지(토스 앱 안 + 규칙 해당 + 광고 준비됨)
+window.getAdGateState = function getAdGateState(trigger) {
+  const inTossApp = document.body.classList.contains('in-toss-app');
+  const due = isRuleDue(trigger, nextAttemptCount(trigger));
+  return { inTossApp, due, ready: interstitialReady, willShow: inTossApp && due && interstitialReady };
+};
+
+// 다음 탭이 실제로 광고 확인 시트를 띄우는 회차인지 (간단 버전).
+window.willNextAdTrigger = function willNextAdTrigger(trigger) {
+  return window.getAdGateState(trigger).willShow;
+};
+
+function closeAdGateUi() {
+  const bg = document.getElementById('adGateBg');
+  if (bg) bg.classList.remove('active');
+}
+
+function openAdGate(trigger, count, proceed) {
+  const bg = document.getElementById('adGateBg');
+  const desc = document.getElementById('adGateDesc');
+  if (!bg || !desc) {
+    // 확인 시트 마크업이 없으면 광고를 띄우지 않고 바로 진행한다 (사용자가 막히지 않게).
+    adTriggerCounts[trigger] = count;
+    proceed();
+    return;
+  }
+  const lead = AD_GATE_COPY[trigger] || '계속하기 전에';
+  desc.textContent = `${lead}\n짧은 광고를 시청하면 바로 이어서 열려요.`;
+  pendingGate = { trigger, count, onProceed: proceed };
+  bg.classList.add('active');
+}
+
+// 확인 시트의 '광고 보고 계속': 광고를 띄우고, 광고가 닫히면(또는 실패해도) 원래 동작을 이어간다.
+window.confirmAdGate = function confirmAdGate() {
+  if (!pendingGate) return;
+  const gate = pendingGate;
+  pendingGate = null;
+  closeAdGateUi();
+
+  adTriggerCounts[gate.trigger] = gate.count;
+  window.tossLog?.('impression', { log_name: `interstitial_${gate.trigger}` });
+  notifyAdStateChange();
+  showInterstitial(() => gate.onProceed());
+};
+
+// 확인 시트의 '닫기': 광고도, 원래 동작도 진행하지 않는다.
+// 회차 카운트를 소모하지 않으므로 다시 누르면 같은 안내가 다시 뜬다.
+window.cancelAdGate = function cancelAdGate() {
+  if (!pendingGate) return;
+  pendingGate = null;
+  closeAdGateUi();
+  notifyAdStateChange();
+};
+
+// 광고 트리거 진입점. 원래 동작(onProceed)은
+// 1) 광고 회차가 아니거나 2) 광고가 준비 안 됐으면 곧바로,
+// 3) 광고 회차이고 준비됐으면 사전 확인 시트에서 '광고 보고 계속'을 누른 뒤 광고가 닫히면 실행된다.
+// 반환값: 사전 확인 시트/광고 흐름으로 넘겼으면 true(호출부가 기본 동작을 막아야 함), 바로 진행했으면 false.
+window.onAdTrigger = function onAdTrigger(trigger, onProceed) {
+  const proceed = typeof onProceed === 'function' ? onProceed : function () {};
+  if (!AD_RULES[trigger]) { proceed(); return false; }
+
+  const count = nextAttemptCount(trigger);
+
+  // 1) 규칙상 광고 회차가 아니면: 기존과 동일하게 광고 없이 바로 진행.
+  if (!isRuleDue(trigger, count)) {
+    adTriggerCounts[trigger] = count;
+    notifyAdStateChange();
+    proceed();
+    return false;
+  }
+
+  // 2) 광고 회차지만 전면광고가 준비돼 있지 않으면: 확인 시트 없이 바로 진행
+  //    (기존과 동일하게 이 회차는 광고 없이 넘어간다).
+  if (!interstitialReady) {
+    adTriggerCounts[trigger] = count;
+    notifyAdStateChange();
+    proceed();
+    return false;
+  }
+
+  // 3) 광고 회차 + 준비됨: 전면광고를 바로 띄우지 않고 사전 확인 시트부터 연다.
+  openAdGate(trigger, count, proceed);
+  return true;
 };
 
 // TODO: 콘솔 > 스마트 발송 > 기능성 탭에서 알림 동의문(발송 코드)을 등록한 뒤 아래 코드로 교체할 것.
@@ -117,6 +258,9 @@ function init() {
   if (!supported) return;
 
   document.body.classList.add('in-toss-app');
+  window.isTossAdSupported = true;
+  // 토스 앱 안이 된 순간부터 광고 안내 배지와 CTA 문구가 보이도록 알린다.
+  notifyAdStateChange();
 
   TossAds.initialize({
     callbacks: {

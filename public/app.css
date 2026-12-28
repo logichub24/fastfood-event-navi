@@ -143,3 +143,23 @@
         #locateBtn.loading i { animation: spin 0.8s linear infinite; }
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
+        /* ===== 광고 사전 안내 (토스 인앱 전용) =====
+           일반 웹/브라우저에는 광고가 없으므로 배지·안내를 전부 숨긴다. 토스 앱 WebView에서만 보인다.
+           다음 탭에서 실제로 전면광고가 뜨는 회차면 .ad-pill-strong(주황)으로 '광고 후 보기' 등으로 강조된다. */
+        .ad-pill {
+            display: none; align-items: center; justify-content: center; white-space: nowrap;
+            font-size: 9px; font-weight: 800; line-height: 1; letter-spacing: -0.02em;
+            padding: 3px 5px; border-radius: 999px;
+            color: #6b7280; background: #f3f4f6; border: 1px solid #e5e7eb;
+        }
+        body.in-toss-app .ad-pill { display: inline-flex; }
+        body.in-toss-app .ad-pill.ad-pill-strong { color: #c2410c; background: #fff7ed; border-color: #fed7aa; }
+        body.in-toss-app .ad-pill.ad-pill-off { display: none; }
+        /* 하단 매장찾기 탭 아이콘 옆에 띄우는 미세 배지 */
+        .ad-pill-tab { position: absolute; top: -5px; left: calc(100% - 1px); z-index: 1; }
+        /* 매장 시트 길찾기 버튼 아래 보조 문구 (강조 상태에서만 보임) */
+        .ad-nav-sub { display: none; margin-top: 2px; font-size: 9px; font-weight: 600; line-height: 1.25; opacity: 0.92; }
+        body.in-toss-app .ad-nav-sub.ad-nav-sub-on { display: block; }
+        /* 확인 시트는 토스트(z-6000)보다 위에 떠야 안내 문구가 토스트에 가려지지 않는다 */
+        #adGateBg { z-index: 6500; }
+
