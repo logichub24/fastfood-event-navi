@@ -1,5 +1,5 @@
-// index.html에서 분리한 app.css/app.js가 추가되어 캐시 버전을 올림 (구버전 캐시는 activate에서 삭제)
-const CACHE = 'fastfood-v3';
+// 전면광고 사전 안내(배지·확인 시트) 반영으로 캐시 버전을 v3 → v4로 올림 (구버전 캐시는 activate에서 삭제)
+const CACHE = 'fastfood-v4';
 const PRECACHE = [
   './',
   './index.html',

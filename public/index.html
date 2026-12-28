@@ -192,7 +192,12 @@
                 <i class="nav-tab-icon fa-solid fa-fire text-base transition-transform"></i>행사
             </button>
             <button onclick="switchTab('map')" id="navBtnMap" class="nav-tab-btn flex-1 py-2.5 flex flex-col items-center gap-0.5 text-gray-400 text-[10px] font-bold transition-colors">
-                <i class="nav-tab-icon fa-solid fa-map-location-dot text-base transition-transform"></i>매장찾기
+                <span class="relative inline-flex">
+                    <i class="nav-tab-icon fa-solid fa-map-location-dot text-base transition-transform"></i>
+                    <!-- 광고 사전 안내 배지(토스 인앱에서만 보임): 다음 탭에 광고가 뜨는 회차면 '광고 후'로 강조 -->
+                    <span class="ad-pill ad-pill-tab" data-ad-hint="map">AD</span>
+                </span>
+                <span>매장찾기</span>
             </button>
             <!-- 설정은 자주 쓰지 않는데 상단 첫 줄의 폭을 차지하고 있었다.
                  하단으로 내려 그 자리를 행사 정보에 돌려준다. 탭이 아니라 시트를 여는 버튼이다. -->
@@ -324,6 +329,25 @@
                     <p class="text-xs text-gray-400 mb-3">원하는 카테고리를 선택해 필터링하세요.</p>
                     <button onclick="pickCategory('ALL')" id="categoryModalAll" class="w-full py-3 rounded-xl font-bold text-sm mb-3">전체 카테고리</button>
                     <div class="grid grid-cols-2 gap-2" id="categoryModalGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 전면광고 사전 확인 모달 (토스 인앱 전용) -->
+        <!-- 앱인토스 심사 반려(20261225-19 "유저가 예상하기 어려운 시점에 광고가 노출돼요") 대응:
+             전면광고를 바로 띄우지 않고, 무엇을 하려다 광고를 만나는지 먼저 알리고 '광고 보고 계속'을 선택받는다. -->
+        <div class="modal-bg" id="adGateBg" role="dialog" aria-modal="true" aria-labelledby="adGateTitle" aria-describedby="adGateDesc">
+            <div class="modal-card">
+                <div class="px-5 pt-6 pb-4 text-center">
+                    <div class="mx-auto w-12 h-12 rounded-2xl bg-orange-50 text-orange-500 flex items-center justify-center text-xl mb-3">
+                        <i class="fa-solid fa-circle-play"></i>
+                    </div>
+                    <h2 id="adGateTitle" class="font-black text-base text-gray-900">잠깐! 짧은 광고가 나와요</h2>
+                    <p id="adGateDesc" class="text-xs text-gray-500 leading-relaxed mt-2 whitespace-pre-line"></p>
+                </div>
+                <div class="p-4 pt-0 flex flex-col gap-2">
+                    <button id="adGateConfirm" onclick="confirmAdGate()" class="w-full py-3 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 text-white font-bold text-sm shadow-sm active:scale-[0.99] transition">광고 보고 계속</button>
+                    <button id="adGateCancel" onclick="cancelAdGate()" class="w-full py-3 rounded-xl bg-gray-100 text-gray-600 font-bold text-sm active:scale-[0.99] transition">닫기</button>
                 </div>
             </div>
         </div>

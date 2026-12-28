@@ -573,13 +573,15 @@
                         <span class="block text-[11px] font-bold text-orange-700 truncate">${b.emoji} ${b.text}</span>
                         <span class="discovery-title mt-0.5 text-[12px] font-black leading-snug text-gray-900">${dealTitleHtml(d)}</span>
                         <span class="mt-1 block text-[10px] font-bold text-orange-600">${discoveryReason(d)}</span>
-                        <span class="mt-0.5 block text-[9px] text-gray-400">상세 확인 시 광고가 나올 수 있어요</span>
+                        <!-- 광고 사전 안내 배지(토스 인앱에서만 보임): 다음 탭에 광고가 뜨는 회차면 '광고 후 보기'로 강조 -->
+                        <span class="ad-pill mt-0.5" data-ad-hint="detail">광고 포함</span>
                     </button>`;
                 }).join('')}</div>`;
             if (!discoveryImpressionLogged) {
                 discoveryImpressionLogged = true;
                 window.tossLog?.('impression', { log_name: 'daily_discovery', card_count: recommendations.length, new_count: newCount, ending_count: endingCount });
             }
+            updateAdHints();
         }
 
         // 공식 프로모션 배너 대신 자체 제작 브랜드 비주얼 밴드를 쓴다 (저작권·심사 리스크 회피).
@@ -621,9 +623,10 @@
                 </div>
                 <div class="px-3.5 pt-2.5 pb-2">
                     <p class="text-[15px] font-black text-gray-900 leading-normal line-clamp-2 tracking-tight">${dealTitleHtml(d)}</p>
-                    <div class="flex items-center justify-between mt-1.5">
+                    <div class="flex items-center justify-between mt-1.5 gap-1.5">
                         <p class="text-[10px] text-gray-400 font-medium"><i class="fa-regular fa-clock mr-1"></i>${period}</p>
-                        <p class="text-[9px] text-gray-400">상세 확인 시 광고가 나올 수 있어요</p>
+                        <!-- 광고 사전 안내 배지(토스 인앱에서만 보임): 다음 탭에 광고가 뜨는 회차면 '광고 후 보기'로 강조 -->
+                        <span class="ad-pill" data-ad-hint="detail">광고 포함</span>
                     </div>
                 </div>
             </div>`;
@@ -652,6 +655,7 @@
             // 맨 앞(상단 대표) 카드를 히어로로: 광원·반짝임·등장 모션으로 시선을 먼저 잡는다.
             list.innerHTML = filtered.map((d, i) => dealCardHtml(d, i === 0)).join('');
             observeCards();
+            updateAdHints();
         }
 
         // 뷰포트에 들어온 카드만 .in-view를 붙여 애니메이션을 돌린다 (오프스크린 카드는 일시정지).
@@ -756,6 +760,16 @@
             renderDailyDiscovery();
             window.tossLog?.('click', { log_name: 'deal_detail', brand: d.brand, category: d.category, is_new: !!d.isNew });
             maybeHintLike();
+            const show = () => renderDetailSheet(d);
+            // 딥링크로 바로 열기·찜 토글 재렌더(triggerAd=false)는 광고를 묻지 않는다.
+            if (!triggerAd) { show(); return; }
+            // 규칙상 광고 회차면 ads.js가 사전 확인 시트를 먼저 띄우고,
+            // 사용자가 '광고 보고 계속'을 누른 뒤 광고가 닫히면 그때 상세가 열린다.
+            if (window.onAdTrigger) window.onAdTrigger('detail', show);
+            else show();
+        }
+
+        function renderDetailSheet(d) {
             const b = BRAND_INFO[d.brand] || { text: d.brand, emoji: '🍽️' };
             const dday = ddayText(d.daysLeft);
             const period = d.startDate && d.endDate ? `${d.startDate} ~ ${d.endDate}` : '상시 진행';
@@ -797,17 +811,49 @@
                 </div>`;
             document.getElementById('detailSheetBg').classList.add('active');
             document.getElementById('detailSheet').classList.add('active');
-            // 상세 화면을 먼저 띄운 뒤 광고를 시도한다. 첫 상세 진입은 ads.js 규칙(skipFirst:1)이 건너뛰고,
-            // 광고 로드·표시 실패(1005 포함)는 onAdTrigger 내부에서 삼켜 화면 전환을 막지 않는다.
-            if (triggerAd) {
-                try { window.onAdTrigger?.('detail'); } catch (e) {}
-            }
         }
 
         function closeDetailSheet() {
             document.getElementById('detailSheetBg').classList.remove('active');
             document.getElementById('detailSheet').classList.remove('active');
         }
+
+        // ===== 광고 사전 안내 (토스 인앱 전용) =====
+        // 앱인토스 심사 반려(20261225-19 "유저가 예상하기 어려운 시점에 광고가 노출돼요") 대응.
+        // 전면광고가 열릴 수 있는 3곳(행사 카드 상세·매장찾기 탭·길찾기)에 미리 '광고' 안내를 두고,
+        // 다음 탭에서 실제 광고가 뜨는 회차에는 '광고 후 보기'처럼 강조한다. 광고 노출 자체는
+        // ads.js가 사전 확인 시트('광고 보고 계속'/'닫기')를 거쳐 띄운다.
+        function adGateState(trigger) {
+            if (typeof window.getAdGateState === 'function') return window.getAdGateState(trigger);
+            return { inTossApp: document.body.classList.contains('in-toss-app'), due: false, ready: false, willShow: false };
+        }
+
+        function updateAdHints() {
+            const inToss = document.body.classList.contains('in-toss-app');
+
+            // 행사 카드·오늘의 발견·먹거리 추천·매장찾기 탭의 배지:
+            // 다음 탭에서 광고가 뜨면 '광고 후 보기'/'광고 후'로 바뀐다.
+            document.querySelectorAll('[data-ad-hint]:not([data-ad-hint="navigation"])').forEach((el) => {
+                const trigger = el.getAttribute('data-ad-hint');
+                const strong = inToss && adGateState(trigger).willShow;
+                if (trigger === 'detail') el.textContent = strong ? '광고 후 보기' : '광고 포함';
+                else el.textContent = strong ? '광고 후' : 'AD';
+                el.classList.toggle('ad-pill-strong', strong);
+            });
+
+            // 매장 시트 '길찾기' 버튼: 다음 탭에서 광고가 뜨면 라벨을 '광고 후 길찾기'로 바꾸고
+            // 아래에 '짧은 광고 후 카카오맵으로 이동' 안내를 붙인다. 아니면 작은 AD 배지만.
+            const navLabel = document.querySelector('[data-ad-label="navigation"]');
+            if (navLabel) {
+                const strong = inToss && adGateState('navigation').willShow;
+                navLabel.textContent = strong ? '광고 후 길찾기' : '길찾기';
+                document.querySelector('[data-ad-sub="navigation"]')?.classList.toggle('ad-nav-sub-on', strong);
+                document.querySelector('[data-ad-hint="navigation"]')?.classList.toggle('ad-pill-off', strong);
+            }
+        }
+
+        // ads.js가 전면광고 로드/노출/실패/제한 상태를 바꿀 때마다 안내 배지·문구를 최신으로 맞춘다.
+        window.addEventListener('toss-ad-state', updateAdHints);
 
         function logOfficialEventOpen(brand) {
             window.tossLog?.('click', { log_name: 'deal_official_event', brand });
@@ -840,8 +886,9 @@
                 <p class="mt-4 text-xs font-bold text-gray-500">${choice.label} 좋다면 이 행사부터 확인해보세요.</p>
                 <div class="mt-2 flex flex-col gap-2">${recommendations.map((d) => {
                     const b = BRAND_INFO[d.brand] || { text: d.brand, emoji: '🍽️' };
-                    return `<button onclick="closeMealChoice(); openDetail('${dealKey(d)}')" class="w-full text-left p-3 rounded-xl bg-gray-50 border border-gray-100 active:bg-orange-50"><span class="text-xs font-black text-gray-900">${b.emoji} ${b.text}</span><span class="block mt-0.5 text-xs text-gray-600">${dealTitleHtml(d)}</span><span class="block mt-1 text-[10px] text-gray-400">상세 확인 시 광고가 나올 수 있어요</span></button>`;
+                    return `<button onclick="closeMealChoice(); openDetail('${dealKey(d)}')" class="w-full text-left p-3 rounded-xl bg-gray-50 border border-gray-100 active:bg-orange-50"><span class="text-xs font-black text-gray-900">${b.emoji} ${b.text}</span><span class="block mt-0.5 text-xs text-gray-600">${dealTitleHtml(d)}</span><span class="ad-pill mt-1" data-ad-hint="detail">광고 포함</span></button>`;
                 }).join('')}</div>`;
+            updateAdHints();
             window.tossLog?.('click', { log_name: 'meal_choice_select', choice: type, result_count: matched.length });
         }
 
@@ -924,6 +971,7 @@
             box.innerHTML = hits.length
                 ? `<p class="text-[11px] font-bold text-gray-400">검색 결과 ${hits.length}건${hits.length > shown.length ? ` · 상위 ${shown.length}개만 표시` : ''}</p>` + shown.map(dealCardHtml).join('')
                 : `<div class="text-center text-gray-400 text-xs py-16"><span class="text-4xl block mb-3">🤔</span>'${q}' 검색 결과가 없어요</div>`;
+            updateAdHints();
         }
 
         // ===== 날씨 기반 행사 추천 (카페행사맵 이식 - Open-Meteo, 키 불필요) =====
@@ -1006,6 +1054,7 @@
                 }
             }
             container.innerHTML = html + remaining.map(dealCardHtml).join('');
+            updateAdHints();
         }
 
         // 공유 링크를 눌러 앱으로 돌아오면 이 특정 행사가 바로 열리도록(재방문 전환율 개선).
@@ -1061,8 +1110,9 @@
         // 검색·찜은 상단 바로가기로 열고, 하단에는 핵심 3개 동선만 둔다.
         const PANEL_TABS = ['events', 'map', 'search', 'liked'];
         const TAB_NAV_BTN = { events: 'navBtnEvents', map: 'navBtnMap' };
-        function switchTab(name) {
-            if (!PANEL_TABS.includes(name)) name = 'events';
+        // 실제 화면 전환은 applyTab이 하고, switchTab은 지도 탭 진입만 광고 사전 확인을 거쳐 applyTab을 부른다.
+        // ('광고 보고 계속'을 누르면 그때 지도가 열리고, '닫기'면 보던 화면에 그대로 머문다)
+        function applyTab(name) {
             for (const tab of PANEL_TABS) {
                 const on = tab === name;
                 const panel = document.getElementById('panel-' + tab);
@@ -1073,8 +1123,6 @@
             }
             if (name === 'map') {
                 document.getElementById('panel-map').parentElement.scrollTop = 0;
-                window.tossLog?.('click', { log_name: 'tab_map' });
-                window.onAdTrigger?.('map'); // "지도 보기" 진입 - 광고 우선순위 1순위
                 // 탭 전환 직후엔 flex 레이아웃이 아직 최종 크기로 반영되기 전이라
                 // Leaflet이 실제보다 작은 크기로 타일을 그리는 문제가 생김.
                 // rAF를 두 번 중첩해 레이아웃/페인트가 끝난 다음 프레임에 초기화/재계산한다.
@@ -1094,6 +1142,15 @@
                 renderLikedList();
                 window.tossLog?.('click', { log_name: 'tab_liked' });
             }
+            updateAdHints();
+        }
+
+        function switchTab(name) {
+            if (!PANEL_TABS.includes(name)) name = 'events';
+            if (name !== 'map') { applyTab(name); return; }
+            window.tossLog?.('click', { log_name: 'tab_map' });
+            if (window.onAdTrigger) window.onAdTrigger('map', () => applyTab('map')); // "지도 보기" 진입 - 광고 우선순위 1순위
+            else applyTab('map');
         }
 
         // ===== 지도 =====
@@ -1375,10 +1432,34 @@
                 <div class="grid ${s.phone ? 'grid-cols-3' : 'grid-cols-2'} gap-2 mt-3">
                     ${s.phone ? `<a href="tel:${s.phone}" class="py-3 rounded-xl font-bold text-sm bg-gray-50 border border-gray-200 text-gray-600 text-center"><i class="fa-solid fa-phone mr-1 text-green-500"></i>전화</a>` : ''}
                     <button onclick="viewBrandEvents('${s.brand}')" class="py-3 rounded-xl font-bold text-sm bg-gray-50 border border-gray-200 text-gray-600"><i class="fa-solid fa-fire mr-1 text-orange-500"></i>행사 ${eventCount}건</button>
-                    <a href="${mapUrl}" target="_blank" rel="noopener" onclick="window.tossLog?.('click', { log_name: 'store_navigate', brand: '${s.brand}' }); window.onAdTrigger?.('navigation')" class="py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-orange-500 to-red-500 text-white shadow text-center"><i class="fa-solid fa-diamond-turn-right mr-1"></i>길찾기</a>
+                    <a href="${mapUrl}" target="_blank" rel="noopener" onclick="return handleStoreNavigate(event, this.getAttribute('href'), '${s.brand}')" class="py-2.5 px-1 rounded-xl font-bold text-[13px] bg-gradient-to-r from-orange-500 to-red-500 text-white shadow text-center leading-tight">
+                        <span class="inline-flex items-center justify-center"><i class="fa-solid fa-diamond-turn-right mr-1 text-xs"></i><span data-ad-label="navigation">길찾기</span><span class="ad-pill ml-1" data-ad-hint="navigation">AD</span></span>
+                        <span class="ad-nav-sub" data-ad-sub="navigation">짧은 광고 후 카카오맵으로 이동</span>
+                    </a>
                 </div>`;
             document.getElementById('storeSheetBg').classList.add('active');
             document.getElementById('storeSheet').classList.add('active');
+            updateAdHints();
+        }
+
+        // 매장 시트 '길찾기': 광고 회차면 ads.js가 사전 확인 시트를 먼저 띄우고,
+        // '광고 보고 계속' → 광고 닫힘 뒤에 카카오맵 링크를 연다. 광고 회차가 아니면 탭 즉시 연다.
+        function handleStoreNavigate(event, mapUrl, brand) {
+            event.preventDefault();
+            window.tossLog?.('click', { log_name: 'store_navigate', brand });
+            const openMap = () => {
+                // 사용자 제스처 밖(광고를 거친 뒤)에서도 새 탭 열기가 막히지 않도록 실제 링크 클릭과 같은 방식을 쓴다.
+                const a = document.createElement('a');
+                a.href = mapUrl;
+                a.target = '_blank';
+                a.rel = 'noopener';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            };
+            if (window.onAdTrigger) window.onAdTrigger('navigation', openMap);
+            else openMap();
+            return false;
         }
 
         function closeStoreSheet() {
@@ -1655,6 +1736,7 @@
         // 행사 목록에서는 아무 작업도 하지 않아 토스의 기본 앱 종료 동작을 유지한다.
         window.handleTossBack = function handleTossBack() {
             const layers = [
+                ['adGateBg', () => window.cancelAdGate?.()], // 광고 사전 확인 시트는 '닫기'와 같다
                 ['onboardingBg', closeOnboarding],
                 ['settingsBg', closeSettings],
                 ['categoryModalBg', closeCategoryModal],
@@ -1682,3 +1764,4 @@
         loadDeals().then(applyDeepLink); // 특정 행사로 바로 열기는 ALL_DEALS가 로드된 뒤에만 가능
         maybeShowFirstNotice();
         fetchWeatherChip();
+        updateAdHints(); // 토스 앱이면 ads.js의 toss-ad-state 이벤트로도 다시 갱신된다
