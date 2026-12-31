@@ -1,152 +1,6 @@
 [
   {
     "brand": "KFC",
-    "id": "1140",
-    "title": "CODE : DOOM 둠 시리즈 메뉴 구매 이벤트",
-    "image": "https://www.kfckorea.com/nas/event/2026/12/03/JHM63K10W3nL.png",
-    "link": "https://www.kfckorea.com/promotion/promotionlist/a801",
-    "startDate": "2026-12-08",
-    "endDate": "2026-12-31",
-    "isOngoingText": "진행종료",
-    "category": "쿠폰･할인",
-    "ongoing": true,
-    "daysLeft": 0,
-    "isNew": false
-  },
-  {
-    "brand": "LOTTERIA",
-    "id": "18541",
-    "title": "무신사 무진장 버거 세트 구매하고, 행운권 받자!",
-    "image": "https://img.lotteeatz.com/upload/event/THUMBNAIL/2026/12/15/20261215171117466_4.jpg/dims/resize/x200/optimize",
-    "link": "https://www.lotteeatz.com/event/main/selectEvent/18541",
-    "startDate": "2026-12-03",
-    "endDate": "2026-12-31",
-    "category": "세트･콤보",
-    "ongoing": true,
-    "daysLeft": 0,
-    "isNew": false
-  },
-  {
-    "brand": "LOTTERIA",
-    "id": "18567",
-    "title": "오후 2시부터 6시까지! 리아스낵타임",
-    "image": "https://img.lotteeatz.com/upload/event/THUMBNAIL/2026/12/01/2026120110060417_7.jpg/dims/resize/x200/optimize",
-    "link": "https://www.lotteeatz.com/event/main/selectEvent/18567",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-31",
-    "category": "시간대 특가",
-    "ongoing": true,
-    "daysLeft": 0,
-    "isNew": false
-  },
-  {
-    "brand": "LOTTERIA",
-    "id": "18566",
-    "title": "12월 롯데리아 이달의 쿠폰!",
-    "image": "https://img.lotteeatz.com/upload/event/THUMBNAIL/2026/12/01/20261201093459267_3.jpg/dims/resize/x200/optimize",
-    "link": "https://www.lotteeatz.com/event/main/selectEvent/18566",
-    "startDate": "2026-12-01",
-    "endDate": "2026-12-31",
-    "category": "쿠폰･할인",
-    "ongoing": true,
-    "daysLeft": 0,
-    "isNew": false
-  },
-  {
-    "brand": "LOTTERIA",
-    "id": "18417",
-    "title": "이번 시즌, 가장 맛있는 레이어드! 무신사 무진장 버거 출시",
-    "image": "https://img.lotteeatz.com/upload/event/THUMBNAIL/2026/11/18/20261118162829888_1.jpg/dims/resize/x200/optimize",
-    "link": "https://www.lotteeatz.com/event/main/selectEvent/18417",
-    "startDate": "2026-11-20",
-    "endDate": "2026-12-31",
-    "category": "신메뉴",
-    "ongoing": true,
-    "daysLeft": 0,
-    "isNew": false
-  },
-  {
-    "brand": "LOTTERIA",
-    "id": "17942",
-    "title": "디지털약자 위한 롯데리아 키오스크 시뮬레이션",
-    "image": "https://img.lotteeatz.com/upload/event/THUMBNAIL/2026/08/12/2026081209010324_8.jpg/dims/resize/x200/optimize",
-    "link": "https://www.lotteeatz.com/event/main/selectEvent/17942",
-    "startDate": "2026-08-06",
-    "endDate": "2026-12-31",
-    "category": "메뉴소식",
-    "ongoing": true,
-    "daysLeft": 0,
-    "isNew": false
-  },
-  {
-    "brand": "LOTTERIA",
-    "id": "17655",
-    "title": "롯데리아와 서울경찰청이 함께하는 어린이 안심 세상 프로젝트",
-    "image": "https://img.lotteeatz.com/upload/event/THUMBNAIL/2026/06/17/20260617170041646_9.jpg/dims/resize/x200/optimize",
-    "link": "https://www.lotteeatz.com/event/main/selectEvent/17655",
-    "startDate": "2026-06-18",
-    "endDate": "2026-12-31",
-    "category": "메뉴소식",
-    "ongoing": true,
-    "daysLeft": 0,
-    "isNew": false
-  },
-  {
-    "brand": "MOMSTOUCH",
-    "id": "360",
-    "title": "맘스피자 피치세트 5천원 할인",
-    "image": "https://momstouch.co.kr/upload_file/promotion_info/1794897588-OKOKG.png",
-    "link": "https://momstouch.co.kr/promotion/view.php?idx=360",
-    "startDate": "2026-11-20",
-    "endDate": "2026-12-31",
-    "category": "세트･콤보",
-    "ongoing": true,
-    "daysLeft": 0,
-    "isNew": false
-  },
-  {
-    "brand": "MOMSTOUCH",
-    "id": "257",
-    "title": "맘스터치 앱 신규회원 웰컴쿠폰팩 이벤트!",
-    "image": "https://momstouch.co.kr/upload_file/promotion_info/1743557776-XUNZW.png",
-    "link": "https://momstouch.co.kr/promotion/view.php?idx=257",
-    "startDate": "2025-04-01",
-    "endDate": "2026-12-31",
-    "category": "멤버십･앱",
-    "ongoing": true,
-    "daysLeft": 0,
-    "isNew": false
-  },
-  {
-    "brand": "BURGERKING",
-    "id": "1714",
-    "title": "불맛을 연구하는 공간, Flamelab을 소개합니다",
-    "image": "https://mob-prd.burgerking.co.kr/images/event/web/list/2026/10/16/d04073b8-496f-4f13-86b6-4a565b421ca8.png",
-    "link": "https://www.burgerking.co.kr/event/ongoing",
-    "startDate": "2026-10-19",
-    "endDate": "2026-12-31",
-    "isOngoingText": "진행중",
-    "category": "메뉴소식",
-    "ongoing": true,
-    "daysLeft": 0,
-    "isNew": false
-  },
-  {
-    "brand": "BURGERKING",
-    "id": "1393",
-    "title": "롱치킨버거 2종 & 빅딥 체다치즈 출시",
-    "image": "https://mob-prd.burgerking.co.kr/images/event/web/list/2026/06/29/e52b001b-0b09-4660-965e-30e168c9435b.jpg",
-    "link": "https://www.burgerking.co.kr/event/ongoing",
-    "startDate": "2026-06-04",
-    "endDate": "2026-12-31",
-    "isOngoingText": "진행중",
-    "category": "신메뉴",
-    "ongoing": true,
-    "daysLeft": 0,
-    "isNew": false
-  },
-  {
-    "brand": "KFC",
     "id": "1145",
     "title": "12월 멤버스 올데이 치킨위크",
     "image": "https://www.kfckorea.com/nas/event/2026/12/23/rbWisRjatB5j.png",
@@ -156,7 +10,7 @@
     "isOngoingText": "진행중",
     "category": "시간대 특가",
     "ongoing": true,
-    "daysLeft": 3,
+    "daysLeft": 2,
     "isNew": false
   },
   {
@@ -170,7 +24,7 @@
     "isOngoingText": "진행중",
     "category": "배달",
     "ongoing": true,
-    "daysLeft": 3,
+    "daysLeft": 2,
     "isNew": false
   },
   {
@@ -184,7 +38,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 4,
+    "daysLeft": 3,
     "isNew": false
   },
   {
@@ -198,7 +52,7 @@
     "isOngoingText": "진행중",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 4,
+    "daysLeft": 3,
     "isNew": false
   },
   {
@@ -212,7 +66,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 4,
+    "daysLeft": 3,
     "isNew": false
   },
   {
@@ -226,7 +80,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 4,
+    "daysLeft": 3,
     "isNew": false
   },
   {
@@ -240,7 +94,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 5,
+    "daysLeft": 4,
     "isNew": false
   },
   {
@@ -254,7 +108,7 @@
     "isOngoingText": "진행중",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 5,
+    "daysLeft": 4,
     "isNew": false
   },
   {
@@ -268,7 +122,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 5,
+    "daysLeft": 4,
     "isNew": false
   },
   {
@@ -282,7 +136,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 5,
+    "daysLeft": 4,
     "isNew": false
   },
   {
@@ -296,7 +150,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 5,
+    "daysLeft": 4,
     "isNew": false
   },
   {
@@ -310,7 +164,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 5,
+    "daysLeft": 4,
     "isNew": false
   },
   {
@@ -323,7 +177,7 @@
     "endDate": "2027-01-06",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 6,
+    "daysLeft": 5,
     "isNew": false
   },
   {
@@ -336,7 +190,7 @@
     "endDate": "2027-01-10",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 10,
+    "daysLeft": 9,
     "isNew": false
   },
   {
@@ -350,7 +204,7 @@
     "isOngoingText": "진행중",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 19,
+    "daysLeft": 18,
     "isNew": false
   },
   {
@@ -363,8 +217,22 @@
     "endDate": "2027-01-20",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 20,
+    "daysLeft": 19,
     "isNew": false
+  },
+  {
+    "brand": "NOBRANDBURGER",
+    "id": "2026120461",
+    "title": "시그니처 패티 업그레이드 KV",
+    "image": "https://order.nobrandburger.com/upload/imbo/bev/up/2026/12//202612281845423424495738740605.png",
+    "link": "https://order.nobrandburger.com/event/",
+    "startDate": "2026-12-31",
+    "endDate": "2027-01-24",
+    "isOngoingText": "진행중",
+    "category": "메뉴소식",
+    "ongoing": true,
+    "daysLeft": 23,
+    "isNew": true
   },
   {
     "brand": "MCDONALDS",
@@ -376,7 +244,7 @@
     "endDate": "2027-01-27",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 27,
+    "daysLeft": 26,
     "isNew": false
   },
   {
@@ -389,7 +257,7 @@
     "endDate": "2027-01-29",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 29,
+    "daysLeft": 28,
     "isNew": false
   },
   {
@@ -403,8 +271,36 @@
     "isOngoingText": "진행중",
     "category": "쿠폰･할인",
     "ongoing": true,
-    "daysLeft": 31,
+    "daysLeft": 30,
     "isNew": false
+  },
+  {
+    "brand": "BURGERKING",
+    "id": "1896",
+    "title": "버거킹 선불카드 런칭 기념 이벤트",
+    "image": "https://mob-prd.burgerking.co.kr/images/event/app/list/2026/12/18/ac76b478-b381-4e0a-b73d-468672a2e52c.png",
+    "link": "https://www.burgerking.co.kr/event/ongoing",
+    "startDate": "2027-01-01",
+    "endDate": "2027-01-31",
+    "isOngoingText": "진행중",
+    "category": "쿠폰･할인",
+    "ongoing": true,
+    "daysLeft": 30,
+    "isNew": true
+  },
+  {
+    "brand": "NOBRANDBURGER",
+    "id": "2026120464",
+    "title": "1월 쿠폰팩",
+    "image": "https://order.nobrandburger.com/upload/imbo/bev/up/2026/12//202612302225033610457093550750.png",
+    "link": "https://order.nobrandburger.com/event/",
+    "startDate": "2026-12-31",
+    "endDate": "2027-01-31",
+    "isOngoingText": "진행중",
+    "category": "쿠폰･할인",
+    "ongoing": true,
+    "daysLeft": 30,
+    "isNew": true
   },
   {
     "brand": "NOBRANDBURGER",
@@ -417,21 +313,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 31,
-    "isNew": false
-  },
-  {
-    "brand": "NOBRANDBURGER",
-    "id": "2024050258",
-    "title": "생일쿠폰",
-    "image": "https://order.nobrandburger.com/upload/imbo/bev/up/2025/05//20250507204438121490924566845773.png",
-    "link": "https://order.nobrandburger.com/event/",
-    "startDate": "2024-06-01",
-    "endDate": "2027-01-31",
-    "isOngoingText": "진행중",
-    "category": "쿠폰･할인",
-    "ongoing": true,
-    "daysLeft": 31,
+    "daysLeft": 30,
     "isNew": false
   },
   {
@@ -445,7 +327,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 33,
+    "daysLeft": 32,
     "isNew": false
   },
   {
@@ -459,7 +341,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 54,
+    "daysLeft": 53,
     "isNew": false
   },
   {
@@ -473,7 +355,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 59,
+    "daysLeft": 58,
     "isNew": false
   },
   {
@@ -487,7 +369,7 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 59,
+    "daysLeft": 58,
     "isNew": false
   },
   {
@@ -501,7 +383,7 @@
     "isOngoingText": "진행중",
     "category": "메뉴소식",
     "ongoing": true,
-    "daysLeft": 98,
+    "daysLeft": 97,
     "isNew": false
   },
   {
@@ -515,8 +397,36 @@
     "isOngoingText": "진행중",
     "category": "신메뉴",
     "ongoing": true,
-    "daysLeft": 145,
+    "daysLeft": 144,
     "isNew": false
+  },
+  {
+    "brand": "KFC",
+    "id": "949",
+    "title": "매일 밤 9시~밤 10시까지 치킨 1+1!",
+    "image": "https://www.kfckorea.com/nas/event/2026/08/04/l3jr3TG5bJLj.png",
+    "link": "https://www.kfckorea.com/promotion/promotionlist/a801",
+    "startDate": "2026-01-12",
+    "endDate": "2027-12-31",
+    "isOngoingText": "진행중",
+    "category": "시간대 특가",
+    "ongoing": true,
+    "daysLeft": 364,
+    "isNew": true
+  },
+  {
+    "brand": "NOBRANDBURGER",
+    "id": "2026120465",
+    "title": "27년 생일쿠폰",
+    "image": "https://order.nobrandburger.com/upload/imbo/up/2026/12//202612311758043680944062793655.png",
+    "link": "https://order.nobrandburger.com/event/",
+    "startDate": "2027-01-01",
+    "endDate": "2028-01-31",
+    "isOngoingText": "진행중",
+    "category": "쿠폰･할인",
+    "ongoing": true,
+    "daysLeft": 395,
+    "isNew": true
   },
   {
     "brand": "MCDONALDS",
